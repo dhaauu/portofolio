@@ -3,192 +3,356 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portofolio Hizkia Daud, UI/UX dan Graphic Designer berbasis di Depok, Jawa Barat.">
-  <title>Hizkia Daud - UI/UX &amp; Graphic Designer</title>
+  <meta name="description" content="Portofolio Hizkia Daud, Junior UI/UX dan Graphic Designer berbasis di Depok, Jawa Barat.">
+  <meta name="theme-color" content="#1677b8">
+  <meta property="og:title" content="Hizkia Daud - Junior UI/UX & Graphic Designer">
+  <meta property="og:description" content="Proyek UI/UX, sistem berbasis data, dan eksplorasi desain grafis oleh Hizkia Daud.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og.png">
+  <title>Hizkia Daud - Junior UI/UX &amp; Graphic Designer</title>
   <link rel="icon" href="assets/hizkia-formal.jpg">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Kembali ke beranda">Hizkia<span>.</span></a>
-    <nav aria-label="Navigasi utama">
-      <a href="#home">Home</a>
-      <a href="#tentang">About</a>
-      <a href="#keahlian">Skill</a>
-      <a href="#portofolio">Portfolio</a>
+    <nav class="nav-shell" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="Hizkia, kembali ke beranda">Hizkia<span>.</span></a>
+
+      <button
+        class="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Buka menu navigasi"
+      >
+        <span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="primary-nav">
+        <a href="#home" data-section="home">Beranda</a>
+        <a href="#work" data-section="work">Proyek</a>
+        <a href="#graphic-design" data-section="graphic-design">Desain Grafis</a>
+        <a href="#about" data-section="about">Tentang</a>
+        <a href="#skills" data-section="skills">Keahlian</a>
+        <a href="#experience" data-section="experience">Pengalaman</a>
+      </div>
+
+      <a class="nav-contact" href="#contact">Kontak</a>
     </nav>
-    <a class="header-contact" href="mailto:hizkiadaud014@gmail.com">Contact &nearr;</a>
   </header>
 
-  <main>
-    <section class="hero shell" id="home">
+  <main id="main-content">
+    <section class="hero container" id="home">
       <div class="hero-copy">
-        <p class="eyebrow">UI/UX &amp; Graphic Designer</p>
+        <p class="eyebrow">Junior UI/UX &amp; Graphic Designer</p>
         <h1>Halo, saya<br><span>Hizkia Daud.</span></h1>
         <p class="hero-description">
-          Saya merancang antarmuka dan visual yang sederhana, terarah, dan
-          mudah dipahami. Berbasis di Depok, Jawa Barat.
+          Saya merancang antarmuka dan materi visual yang jelas, fungsional,
+          dan mudah digunakan. Berbasis di Depok, Jawa Barat.
         </p>
         <div class="hero-actions">
-          <a class="button" href="#portofolio">Lihat portofolio</a>
-          <a class="plain-link" href="#tentang">Tentang saya <span>&darr;</span></a>
+          <a class="btn btn-primary" href="#work">Lihat proyek</a>
+          <a class="btn btn-secondary" href="assets/CV-Hizkia-Daud.pdf" download>Unduh CV</a>
         </div>
       </div>
 
       <div class="hero-photo">
-        <div class="photo-shape" aria-hidden="true"></div>
-        <img src="assets/hizkia-portrait.png" alt="Potret Hizkia Daud mengenakan jaket biru">
-        <div class="photo-note">
-          <span>Available for work</span>
-          <strong>2026</strong>
+        <img
+          src="assets/images/hizkia-daud.webp"
+          alt="Foto Hizkia Daud"
+          width="1200"
+          height="1600"
+          fetchpriority="high"
+        >
+        <div class="photo-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Terbuka untuk peluang kerja dan magang
         </div>
       </div>
     </section>
 
-    <section class="about shell" id="tentang">
-      <div class="section-label">01 &nbsp; About</div>
-      <div class="about-grid">
-        <h2>Desainer visual dengan dasar teknologi.</h2>
-        <div class="about-copy">
-          <p class="lead">
-            Mahasiswa tingkat akhir Teknik Informatika dengan latar belakang
-            Multimedia dan ketertarikan pada UI/UX serta graphic design.
-          </p>
-          <p>
-            Saya senang mengubah ide menjadi tampilan yang rapi dan fungsional,
-            mulai dari desain antarmuka, prototipe interaktif, poster, banner,
-            hingga penyuntingan foto. Saya teliti, cepat belajar, dan nyaman
-            bekerja dalam tim.
-          </p>
-          <div class="mini-stats">
-            <div><strong>3,59</strong><span>IPK / 4,00</span></div>
-            <div><strong>5</strong><span>Poster pilihan</span></div>
-            <div><strong>Depok</strong><span>Jawa Barat</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="skills shell" id="keahlian">
-      <div class="section-label">02 &nbsp; Skills</div>
-      <div class="skills-grid">
-        <h2>Keahlian yang saya gunakan.</h2>
-        <div class="skill-list">
-          <span>UI Design</span>
-          <span>Interactive Prototyping</span>
-          <span>Graphic Design</span>
-          <span>Photo Editing</span>
-          <span>Layout</span>
-          <span>Typography</span>
-          <span>Figma</span>
-          <span>Adobe Photoshop</span>
-          <span>Canva</span>
-          <span>HTML / CSS</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="portfolio" id="portofolio">
-      <div class="shell">
-        <div class="portfolio-heading">
+    <section class="selected-work section" id="work">
+      <div class="container">
+        <div class="section-intro reveal">
           <div>
-            <div class="section-label">03 &nbsp; Portfolio</div>
-            <h2>Poster pilihan.</h2>
+            <p class="section-label">01 - Proyek Pilihan</p>
+            <h2>Proyek utama.</h2>
           </div>
           <p>
-            Eksplorasi tipografi, warna, dan komposisi dalam beberapa karya
-            visual pilihan.
+            Pilihan proyek yang menunjukkan proses saya dalam merancang
+            antarmuka, menyusun sistem visual, dan mengembangkan solusi dari
+            konsep hingga hasil akhir.
+          </p>
+        </div>
+
+        <div class="work-list">
+          <a
+            class="work-card reveal"
+            href="projects/ecommerce.html"
+            aria-label="Lihat studi kasus Prototipe Aplikasi E-commerce"
+          >
+            <div class="work-preview preview-ecommerce" aria-hidden="true">
+              <div class="browser-window">
+                <div class="browser-top"><i></i><i></i><i></i><span></span></div>
+                <div class="shop-layout">
+                  <div class="shop-nav"><b>MOOD.</b><span></span><span></span><em></em></div>
+                  <div class="shop-hero">
+                    <div><small>NEW COLLECTION</small><strong>Everyday essentials.</strong><i></i></div>
+                    <div class="product-shape"></div>
+                  </div>
+                  <div class="product-row"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <span class="preview-note">Representasi struktur antarmuka</span>
+            </div>
+            <div class="work-content">
+              <div class="work-meta"><span>01</span><span>Proyek Kelompok</span></div>
+              <div>
+                <h3>Prototipe Aplikasi E-commerce</h3>
+                <p>
+                  Bertanggung jawab merancang struktur halaman, tata letak,
+                  elemen visual, navigasi, dan prototipe interaktif untuk
+                  membantu pengguna mencari dan membeli produk dengan lebih mudah.
+                </p>
+              </div>
+              <div class="work-tags">
+                <span>UI Design</span><span>Interactive Prototype</span><span>Figma</span>
+              </div>
+              <span class="card-link">Lihat studi kasus <b aria-hidden="true">&nearr;</b></span>
+            </div>
+          </a>
+
+          <a
+            class="work-card work-card-reverse reveal"
+            href="projects/sentiment-analysis.html"
+            aria-label="Lihat studi kasus Sistem Analisis Sentimen Mobil LCGC"
+          >
+            <div class="work-preview preview-sentiment" aria-hidden="true">
+              <div class="dashboard-window">
+                <aside><b>LCGC.</b><i></i><i></i><i></i><i></i></aside>
+                <div class="dashboard-main">
+                  <div class="dashboard-title"><span></span><em></em></div>
+                  <div class="metric-row">
+                    <div><small>POSITIF</small><strong>+</strong></div>
+                    <div><small>NETRAL</small><strong>=</strong></div>
+                    <div><small>NEGATIF</small><strong>-</strong></div>
+                  </div>
+                  <div class="chart-card">
+                    <div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="chart-copy"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+              </div>
+              <span class="preview-note">Representasi dashboard analisis</span>
+            </div>
+            <div class="work-content">
+              <div class="work-meta"><span>02</span><span>Proyek Skripsi</span></div>
+              <div>
+                <h3>Sistem Analisis Sentimen Mobil LCGC</h3>
+                <p>
+                  Sistem yang mengolah ulasan konsumen dari YouTube, TikTok,
+                  dan Instagram menjadi sentimen positif, negatif, dan netral.
+                  Saya merancang antarmuka, alur sistem, diagram, serta
+                  implementasi pengolahan data.
+                </p>
+              </div>
+              <div class="work-tags">
+                <span>UI Design</span><span>Python</span><span>SVM</span><span>TF-IDF</span>
+              </div>
+              <span class="card-link">Lihat studi kasus <b aria-hidden="true">&nearr;</b></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="graphic-design section" id="graphic-design">
+      <div class="container">
+        <div class="section-intro reveal">
+          <div>
+            <p class="section-label">02 - Desain Grafis</p>
+            <h2>Eksplorasi desain grafis.</h2>
+          </div>
+          <p>
+            Eksplorasi tipografi, manipulasi foto, warna, dan komposisi dalam
+            beberapa proyek personal pilihan.
           </p>
         </div>
 
         <div class="poster-grid">
-          <article class="poster-card">
-            <div class="poster-visual">
-              <img src="assets/poster-gojo.png" alt="Poster Satoru Gojo" loading="lazy">
+          <article class="poster-card reveal">
+            <div class="poster-image">
+              <img src="assets/images/satoru-gojo.webp" alt="Poster editorial Satoru Gojo" width="1200" height="1500" loading="lazy">
             </div>
-            <div class="poster-info"><strong>Satoru Gojo</strong><span>Editorial / 2025</span></div>
+            <div class="poster-copy">
+              <h3>Satoru Gojo</h3>
+              <p>Poster Editorial &middot; Proyek Personal &middot; 2025</p>
+              <small>Karya fan-made untuk eksplorasi layout dan tipografi. Karakter serta ilustrasi bukan karya pribadi.</small>
+            </div>
           </article>
 
-          <article class="poster-card">
-            <div class="poster-visual">
-              <img src="assets/poster-komi.png" alt="Poster Komi-san" loading="lazy">
+          <article class="poster-card reveal">
+            <div class="poster-image">
+              <img src="assets/images/birthday-editorial.webp" alt="Birthday Editorial Poster" width="736" height="920" loading="lazy">
             </div>
-            <div class="poster-info"><strong>Komi-san</strong><span>Character / 2025</span></div>
+            <div class="poster-copy">
+              <h3>Birthday Editorial Poster</h3>
+              <p>Manipulasi Foto &middot; Proyek Personal &middot; 2026</p>
+              <small>Eksplorasi pengolahan foto personal, hierarki tipografi, dan komposisi editorial.</small>
+            </div>
           </article>
 
-          <article class="poster-card">
-            <div class="poster-visual">
-              <img src="assets/poster-merdeka.png" alt="Poster Hari Kemerdekaan" loading="lazy">
+          <article class="poster-card reveal">
+            <div class="poster-image">
+              <img src="assets/images/hina-amano.webp" alt="Poster eksperimental Hina Amano" width="1080" height="1359" loading="lazy">
             </div>
-            <div class="poster-info"><strong>Hari Kemerdekaan</strong><span>Campaign / 2025</span></div>
+            <div class="poster-copy">
+              <h3>Hina Amano</h3>
+              <p>Editorial Eksperimental &middot; Proyek Fan-made &middot; 2025</p>
+              <small>Karya fan-made untuk eksplorasi layout, tipografi, dan komposisi. Karakter serta ilustrasi bukan karya pribadi.</small>
+            </div>
           </article>
 
-          <article class="poster-card">
-            <div class="poster-visual">
-              <img src="assets/poster-hina.png" alt="Poster Hina Amano" loading="lazy">
+          <article class="poster-card reveal">
+            <div class="poster-image">
+              <img src="assets/images/komi-san.webp" alt="Poster karakter Komi-san" width="487" height="607" loading="lazy">
             </div>
-            <div class="poster-info"><strong>Hina Amano</strong><span>Experimental / 2025</span></div>
-          </article>
-
-          <article class="poster-card poster-featured">
-            <div class="poster-visual">
-              <img src="assets/poster-birthday.png" alt="Poster Birthday Story" loading="lazy">
+            <div class="poster-copy">
+              <h3>Komi-san</h3>
+              <p>Editorial Karakter &middot; Proyek Fan-made &middot; 2025</p>
+              <small>Karya fan-made untuk eksplorasi layout, tipografi, dan komposisi. Karakter serta ilustrasi bukan karya pribadi.</small>
             </div>
-            <div class="poster-info"><strong>Birthday Story</strong><span>Personal / 2026</span></div>
-          </article>
-        </div>
-
-        <div class="project-list" aria-label="Proyek pilihan lainnya">
-          <article>
-            <span class="project-number">01</span>
-            <div><h3>Prototipe Aplikasi E-commerce</h3><p>UI Design &middot; Interactive Prototype &middot; Figma</p></div>
-            <span class="project-year">Proyek kelompok</span>
-          </article>
-          <article>
-            <span class="project-number">02</span>
-            <div><h3>Analisis Sentimen Mobil LCGC</h3><p>Python &middot; SVM &middot; TF-IDF &middot; System Interface</p></div>
-            <span class="project-year">Proyek skripsi</span>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="experience shell" id="pengalaman">
-      <div class="section-label">04 &nbsp; Experience</div>
-      <div class="experience-grid">
-        <h2>Perjalanan singkat.</h2>
-        <div class="timeline">
-          <article>
-            <span>2022 - 2026</span>
-            <div><h3>Universitas Indraprasta PGRI</h3><p>S1 Teknik Informatika &middot; IPK 3,59 / 4,00</p></div>
-          </article>
-          <article>
-            <span>Mar - Mei 2021</span>
-            <div><h3>Cyberindo, Bojongsari</h3><p>Praktik Kerja Lapangan - desain dan dukungan komputer.</p></div>
-          </article>
-          <article>
-            <span>2018 - 2023</span>
-            <div><h3>GBI Lebakwangi</h3><p>Worship Leader dan Pendamping Anak Sekolah Minggu.</p></div>
-          </article>
+    <section class="about section" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <p class="section-label">03 - Tentang</p>
+          <h2>Desainer visual<br>dengan dasar<br>teknologi.</h2>
+        </div>
+        <div class="about-content reveal">
+          <p class="lead">
+            Saya adalah mahasiswa tingkat akhir Teknik Informatika dengan latar
+            belakang Multimedia dan ketertarikan pada UI/UX serta graphic design.
+          </p>
+          <p>
+            Saya senang mengubah ide menjadi antarmuka dan visual yang rapi,
+            fungsional, dan mudah dipahami. Pengalaman saya mencakup perancangan
+            antarmuka, prototipe interaktif, poster, banner, penyuntingan foto,
+            serta pengembangan sistem berbasis data.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills section" id="skills">
+      <div class="container">
+        <div class="skills-heading reveal">
+          <p class="section-label">04 - Keahlian</p>
+          <h2>Kemampuan dan perangkat kerja.</h2>
+        </div>
+        <div class="skills-columns">
+          <div class="skill-group reveal">
+            <h3>Kemampuan</h3>
+            <div class="tag-list">
+              <span>UI Design</span><span>Interactive Prototyping</span>
+              <span>Graphic Design</span><span>Photo Editing</span>
+              <span>Layout</span><span>Typography</span>
+            </div>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Tools dan Teknologi</h3>
+            <div class="tag-list">
+              <span>Figma</span><span>Adobe Photoshop</span>
+              <span>HTML / CSS</span><span>Canva</span><span>Python</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience section" id="experience">
+      <div class="container">
+        <div class="experience-heading reveal">
+          <p class="section-label">05 - Pendidikan &amp; Pengalaman</p>
+          <h2>Perjalanan singkat.</h2>
+        </div>
+
+        <div class="experience-groups">
+          <div class="experience-group reveal">
+            <h3>Pendidikan</h3>
+            <article>
+              <span>2022 - 2026</span>
+              <div><h4>Universitas Indraprasta PGRI</h4><p>S1 Teknik Informatika &middot; IPK 3,59/4,00</p></div>
+            </article>
+            <article>
+              <span>Lulus 2022</span>
+              <div><h4>SMK Taruna Terpadu 1</h4><p>Multimedia</p></div>
+            </article>
+          </div>
+
+          <div class="experience-group reveal">
+            <h3>Pengalaman</h3>
+            <article>
+              <span>Maret - Mei 2021</span>
+              <div>
+                <h4>Cyberindo, Bojongsari</h4>
+                <p>
+                  Praktik Kerja Lapangan. Membuat banner dan spanduk, melakukan
+                  penyuntingan foto, membantu pencetakan, instalasi aplikasi,
+                  serta penanganan kendala dasar komputer.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="experience-group experience-group-small reveal">
+            <h3>Relawan &amp; Kepemimpinan</h3>
+            <article>
+              <span>2018 - 2023</span>
+              <div><h4>GBI Lebakwangi</h4><p>Worship Leader dan Pendamping Anak.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="container contact-grid reveal">
+        <div>
+          <p class="section-label">06 - Kontak</p>
+          <h2>Punya proyek<br>untuk dibicarakan?</h2>
+        </div>
+        <div class="contact-content">
+          <p>
+            Saya terbuka untuk kesempatan kerja, magang, kolaborasi, dan
+            proyek desain freelance.
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-light" href="mailto:hizkiadaud014@gmail.com">Kirim email</a>
+            <a
+              class="btn btn-outline-light"
+              href="https://wa.me/6281314665123"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Hubungi lewat WhatsApp</a>
+          </div>
+          <span class="contact-location">Depok, Jawa Barat</span>
         </div>
       </div>
     </section>
   </main>
 
-  <footer id="kontak">
-    <div class="shell footer-grid">
-      <div>
-        <p class="footer-label">Mari bekerja bersama.</p>
-        <h2>Punya proyek<br>untuk dibicarakan?</h2>
-      </div>
-      <div class="footer-contact">
-        <a href="mailto:hizkiadaud014@gmail.com">hizkiadaud014@gmail.com &nearr;</a>
-        <a href="tel:+6281314665123">+62 813 1466 5123</a>
-        <span>Depok, Jawa Barat</span>
-      </div>
-    </div>
-    <div class="shell footer-bottom">
-      <span>&copy; 2026 Hizkia Daud</span>
+  <footer>
+    <div class="container footer-row">
+      <span>&copy; <span class="current-year">2026</span> Hizkia Daud</span>
+      <span>Junior UI/UX &amp; Graphic Designer</span>
       <a href="#home">Kembali ke atas &uarr;</a>
     </div>
   </footer>
