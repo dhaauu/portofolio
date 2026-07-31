@@ -5,6 +5,83 @@ const navLinks = document.querySelector(".nav-links");
 const sectionLinks = [...document.querySelectorAll("[data-section]")];
 const sections = [...document.querySelectorAll("main section[id]")];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const projectTransitionLinks = [...document.querySelectorAll("[data-project-transition]")];
+
+function createTransitionGlass(mode) {
+  const glass = document.createElement("div");
+  glass.className = `page-transition-glass ${mode}`;
+  glass.setAttribute("aria-hidden", "true");
+  document.body.appendChild(glass);
+  return glass;
+}
+
+if (!reducedMotion) {
+  projectTransitionLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      const destination = link.href;
+      const projectVisual = link.querySelector(".project-teaser-images");
+      const visualRect = projectVisual?.getBoundingClientRect();
+      const visualClone = projectVisual?.cloneNode(true);
+
+      if (visualClone && visualRect) {
+        visualClone.classList.add("project-transition-clone");
+        visualClone.style.left = `${visualRect.left}px`;
+        visualClone.style.top = `${visualRect.top}px`;
+        visualClone.style.width = `${visualRect.width}px`;
+        visualClone.style.height = `${visualRect.height}px`;
+        document.body.appendChild(visualClone);
+      }
+
+      sessionStorage.setItem("project-page-transition", "true");
+      document.body.classList.add("transitioning-to-projects");
+      const glass = createTransitionGlass("is-rising");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          glass.classList.add("is-active");
+          visualClone?.classList.add("is-zooming");
+        });
+      });
+
+      window.setTimeout(() => {
+        window.location.href = destination;
+      }, 720);
+    });
+  });
+
+  if (
+    document.body &&
+    document.querySelector(".projects-hero") &&
+    sessionStorage.getItem("project-page-transition") === "true"
+  ) {
+    sessionStorage.removeItem("project-page-transition");
+    document.body.classList.add("arriving-at-projects");
+    const glass = createTransitionGlass("is-clearing");
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        glass.classList.add("is-active");
+      });
+    });
+
+    window.setTimeout(() => {
+      glass.remove();
+      document.body.classList.remove("arriving-at-projects");
+    }, 1050);
+  }
+}
 
 document.querySelectorAll(".current-year").forEach((element) => {
   element.textContent = new Date().getFullYear();
