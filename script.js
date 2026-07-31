@@ -12,7 +12,7 @@ if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
 }
 
-function replaceTransitionLabel(element, nextText) {
+function replaceTransitionText(element, nextText, { eraseDelay = 18, typeDelay = 16, pauseDelay = 28 } = {}) {
   const currentText = element.textContent.trim();
   let eraseIndex = currentText.length;
   let typeIndex = 0;
@@ -20,17 +20,33 @@ function replaceTransitionLabel(element, nextText) {
   function typeNextCharacter() {
     typeIndex += 1;
     element.textContent = nextText.slice(0, typeIndex);
-    if (typeIndex < nextText.length) window.setTimeout(typeNextCharacter, 16);
+    if (typeIndex < nextText.length) window.setTimeout(typeNextCharacter, typeDelay);
   }
 
   function erasePreviousCharacter() {
     eraseIndex -= 1;
     element.textContent = currentText.slice(0, Math.max(eraseIndex, 0));
-    if (eraseIndex > 0) window.setTimeout(erasePreviousCharacter, 18);
-    else window.setTimeout(typeNextCharacter, 28);
+    if (eraseIndex > 0) window.setTimeout(erasePreviousCharacter, eraseDelay);
+    else window.setTimeout(typeNextCharacter, pauseDelay);
   }
 
   erasePreviousCharacter();
+}
+
+function revealBackBrand() {
+  const brand = document.querySelector(".brand");
+  if (!brand) return;
+
+  brand.setAttribute("href", "index.html#home");
+  brand.setAttribute("aria-label", "Kembali ke halaman utama");
+  brand.classList.add("has-back", "is-revealing-back");
+  if (!brand.querySelector(".brand-back-icon")) {
+    brand.insertAdjacentHTML("afterbegin", '<span class="brand-back-icon" aria-hidden="true">&larr;</span>');
+  }
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => brand.classList.remove("is-revealing-back"));
+  });
 }
 
 if (projectTransitionLinks.length) {
@@ -77,7 +93,10 @@ function showPrefetchedProjectPage(destination) {
     brand.setAttribute("href", "index.html#home");
     brand.setAttribute("aria-label", "Kembali ke halaman utama");
     brand.classList.add("has-back");
-    brand.innerHTML = '<span class="brand-back-icon" aria-hidden="true">&larr;</span>Hizkia<span>.</span>';
+    brand.classList.remove("is-revealing-back");
+    if (!brand.querySelector(".brand-back-icon")) {
+      brand.insertAdjacentHTML("afterbegin", '<span class="brand-back-icon" aria-hidden="true">&larr;</span>');
+    }
   }
   document.querySelectorAll(".nav-links [data-section]").forEach((navLink) => {
     const section = navLink.dataset.section;
@@ -105,7 +124,7 @@ function showPrefetchedProjectPage(destination) {
     requestAnimationFrame(() => {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       document.querySelectorAll(
-        ".project-transition-clone, .project-transition-title-clone, .project-transition-label-clone, .project-transition-description-clone"
+        ".project-transition-clone, .project-transition-title-part, .project-transition-label-clone, .project-transition-description-clone"
       ).forEach((element) => element.remove());
       document.body.classList.remove("transitioning-to-projects");
       document.body.style.removeProperty("--transition-header-height");
@@ -137,20 +156,25 @@ if (!reducedMotion) {
       const destination = link.href;
       const projectVisual = link.querySelector(".project-teaser-images");
       const projectTitle = document.querySelector("[data-project-title]");
+      const projectTitleWord = projectTitle?.querySelector("[data-project-title-word]");
+      const projectTitleAccent = projectTitle?.querySelector("[data-project-title-accent]");
       const projectLabel = document.querySelector("[data-project-label]");
       const projectDescription = document.querySelector("[data-project-description]");
       const visualRect = projectVisual?.getBoundingClientRect();
-      const titleRect = projectTitle?.getBoundingClientRect();
+      const titleWordRect = projectTitleWord?.getBoundingClientRect();
+      const titleAccentRect = projectTitleAccent?.getBoundingClientRect();
       const labelRect = projectLabel?.getBoundingClientRect();
       const descriptionRect = projectDescription?.getBoundingClientRect();
       const visualClone = projectVisual?.cloneNode(true);
-      const titleClone = projectTitle?.cloneNode(true);
+      const titleWordClone = projectTitleWord?.cloneNode(true);
+      const titleAccentClone = projectTitleAccent?.cloneNode(true);
       const labelClone = projectLabel?.cloneNode(true);
       const descriptionClone = projectDescription?.cloneNode(true);
 
       if (
         visualClone && visualRect &&
-        titleClone && titleRect && projectTitle &&
+        titleWordClone && titleWordRect && projectTitleWord &&
+        titleAccentClone && titleAccentRect && projectTitleAccent && projectTitle &&
         labelClone && labelRect && projectLabel &&
         descriptionClone && descriptionRect && projectDescription
       ) {
@@ -162,7 +186,10 @@ if (!reducedMotion) {
         measurement.innerHTML = `
           <div class="projects-hero-copy">
             <p class="eyebrow" data-measured-project-label>Portfolio / Selected Works</p>
-            <h1 data-measured-project-title>Proyek<br><span>saya.</span></h1>
+            <h1 data-measured-project-title aria-label="Proyek saya.">
+              <span data-measured-project-title-word>Proyek</span><br>
+              <span data-measured-project-title-accent>saya.</span>
+            </h1>
             <p data-measured-project-description>Kumpulan karya desain grafis yang saya buat sebagai ruang untuk mengeksplorasi tipografi, komposisi, warna, dan pengolahan foto.</p>
             <a class="scroll-cue" href="#highlight">Lihat karya <span>&darr;</span></a>
           </div>
@@ -172,25 +199,32 @@ if (!reducedMotion) {
 
         const measurementRect = measurement.getBoundingClientRect();
         const measuredVisualRect = measurement.lastElementChild?.getBoundingClientRect();
-        const measuredTitle = measurement.querySelector("[data-measured-project-title]");
+        const measuredTitleWord = measurement.querySelector("[data-measured-project-title-word]");
+        const measuredTitleAccent = measurement.querySelector("[data-measured-project-title-accent]");
         const measuredLabel = measurement.querySelector("[data-measured-project-label]");
         const measuredDescription = measurement.querySelector("[data-measured-project-description]");
-        const measuredTitleRect = measuredTitle?.getBoundingClientRect();
+        const measuredTitleWordRect = measuredTitleWord?.getBoundingClientRect();
+        const measuredTitleAccentRect = measuredTitleAccent?.getBoundingClientRect();
         const measuredLabelRect = measuredLabel?.getBoundingClientRect();
         const measuredDescriptionRect = measuredDescription?.getBoundingClientRect();
-        const targetTitleStyle = measuredTitle ? getComputedStyle(measuredTitle) : null;
+        const targetTitleWordStyle = measuredTitleWord ? getComputedStyle(measuredTitleWord) : null;
+        const targetTitleAccentStyle = measuredTitleAccent ? getComputedStyle(measuredTitleAccent) : null;
         const targetLabelStyle = measuredLabel ? getComputedStyle(measuredLabel) : null;
         const targetDescriptionStyle = measuredDescription ? getComputedStyle(measuredDescription) : null;
-        const sourceTitleStyle = getComputedStyle(projectTitle);
+        const sourceTitleWordStyle = getComputedStyle(projectTitleWord);
+        const sourceTitleAccentStyle = getComputedStyle(projectTitleAccent);
         const sourceLabelStyle = getComputedStyle(projectLabel);
         const sourceDescriptionStyle = getComputedStyle(projectDescription);
 
         const targetVisualTop = measuredVisualRect
           ? headerHeight + measuredVisualRect.top - measurementRect.top
           : headerHeight;
-        const targetTitleTop = measuredTitleRect
-          ? headerHeight + measuredTitleRect.top - measurementRect.top
+        const targetTitleWordTop = measuredTitleWordRect
+          ? headerHeight + measuredTitleWordRect.top - measurementRect.top
           : headerHeight + 120;
+        const targetTitleAccentTop = measuredTitleAccentRect
+          ? headerHeight + measuredTitleAccentRect.top - measurementRect.top
+          : headerHeight + 220;
         const targetLabelTop = measuredLabelRect
           ? headerHeight + measuredLabelRect.top - measurementRect.top
           : headerHeight + 80;
@@ -222,22 +256,46 @@ if (!reducedMotion) {
           tile.style.position = "absolute";
         });
 
-        titleClone.innerHTML = '<span>Proyek</span><span class="project-title-accent"> saya.</span>';
-        titleClone.classList.add("project-transition-title-clone");
-        titleClone.style.left = `${titleRect.left}px`;
-        titleClone.style.top = `${titleRect.top}px`;
-        titleClone.style.width = `${titleRect.width}px`;
-        titleClone.style.fontSize = sourceTitleStyle.fontSize;
-        titleClone.style.lineHeight = sourceTitleStyle.lineHeight;
-        titleClone.style.fontWeight = sourceTitleStyle.fontWeight;
-        titleClone.style.letterSpacing = sourceTitleStyle.letterSpacing;
-        titleClone.style.setProperty("--project-title-target-left", `${measuredTitleRect?.left ?? titleRect.left}px`);
-        titleClone.style.setProperty("--project-title-target-top", `${targetTitleTop}px`);
-        titleClone.style.setProperty("--project-title-target-width", `${measuredTitleRect?.width ?? titleRect.width}px`);
-        titleClone.style.setProperty("--project-title-target-size", targetTitleStyle?.fontSize ?? sourceTitleStyle.fontSize);
-        titleClone.style.setProperty("--project-title-target-line", targetTitleStyle?.lineHeight ?? sourceTitleStyle.lineHeight);
-        titleClone.style.setProperty("--project-title-target-spacing", targetTitleStyle?.letterSpacing ?? sourceTitleStyle.letterSpacing);
-        document.body.appendChild(titleClone);
+        [
+          {
+            clone: titleWordClone,
+            sourceRect: titleWordRect,
+            sourceStyle: sourceTitleWordStyle,
+            targetRect: measuredTitleWordRect,
+            targetStyle: targetTitleWordStyle,
+            targetTop: targetTitleWordTop,
+            accent: false,
+          },
+          {
+            clone: titleAccentClone,
+            sourceRect: titleAccentRect,
+            sourceStyle: sourceTitleAccentStyle,
+            targetRect: measuredTitleAccentRect,
+            targetStyle: targetTitleAccentStyle,
+            targetTop: targetTitleAccentTop,
+            accent: true,
+          },
+        ].forEach(({ clone, sourceRect, sourceStyle, targetRect, targetStyle, targetTop, accent }) => {
+          clone.classList.add("project-transition-title-part");
+          if (accent) clone.classList.add("is-accent");
+          clone.setAttribute("aria-hidden", "true");
+          clone.style.left = `${sourceRect.left}px`;
+          clone.style.top = `${sourceRect.top}px`;
+          clone.style.width = `${sourceRect.width}px`;
+          clone.style.fontSize = sourceStyle.fontSize;
+          clone.style.lineHeight = sourceStyle.lineHeight;
+          clone.style.fontWeight = sourceStyle.fontWeight;
+          clone.style.letterSpacing = sourceStyle.letterSpacing;
+          clone.style.color = sourceStyle.color;
+          clone.style.setProperty("--project-title-target-left", `${targetRect?.left ?? sourceRect.left}px`);
+          clone.style.setProperty("--project-title-target-top", `${targetTop}px`);
+          clone.style.setProperty("--project-title-target-width", `${targetRect?.width ?? sourceRect.width}px`);
+          clone.style.setProperty("--project-title-target-size", targetStyle?.fontSize ?? sourceStyle.fontSize);
+          clone.style.setProperty("--project-title-target-line", targetStyle?.lineHeight ?? sourceStyle.lineHeight);
+          clone.style.setProperty("--project-title-target-spacing", targetStyle?.letterSpacing ?? sourceStyle.letterSpacing);
+          clone.style.setProperty("--project-title-target-color", targetStyle?.color ?? sourceStyle.color);
+          document.body.appendChild(clone);
+        });
 
         labelClone.classList.add("project-transition-label-clone");
         labelClone.setAttribute("aria-hidden", "true");
@@ -278,12 +336,19 @@ if (!reducedMotion) {
         projectDescription.style.visibility = "hidden";
         document.body.style.setProperty("--transition-header-height", `${headerHeight}px`);
         document.body.classList.add("transitioning-to-projects");
-        replaceTransitionLabel(labelClone, "Portfolio / Selected Works");
+        revealBackBrand();
+        replaceTransitionText(labelClone, "Portfolio / Selected Works");
+        replaceTransitionText(
+          descriptionClone,
+          "Kumpulan karya desain grafis yang saya buat sebagai ruang untuk mengeksplorasi tipografi, komposisi, warna, dan pengolahan foto.",
+          { eraseDelay: 2, typeDelay: 2, pauseDelay: 20 }
+        );
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             visualClone?.classList.add("is-zooming");
-            titleClone?.classList.add("is-zooming");
+            titleWordClone?.classList.add("is-zooming");
+            titleAccentClone?.classList.add("is-zooming");
             labelClone?.classList.add("is-zooming");
             descriptionClone?.classList.add("is-zooming");
           });
@@ -293,7 +358,7 @@ if (!reducedMotion) {
           if (!showPrefetchedProjectPage(destination)) {
             window.location.href = destination;
           }
-        }, 730);
+        }, 780);
       } else {
         window.location.href = destination;
       }

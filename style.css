@@ -136,6 +136,7 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  transition: gap 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .brand-back-icon {
@@ -147,7 +148,28 @@ section {
   font-size: 0.9rem;
   line-height: 1;
   place-items: center;
-  transition: border-color 200ms ease, background 200ms ease, color 200ms ease;
+  overflow: hidden;
+  opacity: 1;
+  transform: translateX(0) scale(1) rotate(0);
+  transform-origin: right center;
+  transition:
+    width 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background 200ms ease,
+    color 200ms ease;
+}
+
+.brand.has-back.is-revealing-back {
+  gap: 0;
+}
+
+.brand.has-back.is-revealing-back .brand-back-icon {
+  width: 0;
+  border-color: transparent;
+  opacity: 0;
+  transform: translateX(10px) scale(0.65) rotate(20deg);
 }
 
 .brand.has-back:hover .brand-back-icon {
@@ -936,7 +958,7 @@ section {
   letter-spacing: -0.075em;
 }
 
-.projects-hero h1 span {
+.projects-hero h1 [data-project-title-accent] {
   color: var(--color-primary);
 }
 
@@ -1064,11 +1086,13 @@ section {
   top: calc(50% + 6px) !important;
 }
 
-.project-transition-title-clone {
+.project-transition-title-part {
   position: fixed;
   z-index: 1002;
+  display: block;
   margin: 0;
   color: var(--color-text);
+  white-space: nowrap;
   pointer-events: none;
   transform-origin: left top;
   transition:
@@ -1077,26 +1101,18 @@ section {
     width 700ms cubic-bezier(0.76, 0, 0.24, 1),
     font-size 700ms cubic-bezier(0.76, 0, 0.24, 1),
     line-height 700ms cubic-bezier(0.76, 0, 0.24, 1),
-    letter-spacing 700ms cubic-bezier(0.76, 0, 0.24, 1);
+    letter-spacing 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    color 700ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-.project-transition-title-clone .project-title-accent {
-  color: inherit;
-  transition: color 700ms cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.project-transition-title-clone.is-zooming {
+.project-transition-title-part.is-zooming {
   top: var(--project-title-target-top) !important;
   left: var(--project-title-target-left) !important;
   width: var(--project-title-target-width) !important;
   font-size: var(--project-title-target-size) !important;
   line-height: var(--project-title-target-line) !important;
   letter-spacing: var(--project-title-target-spacing) !important;
-}
-
-.project-transition-title-clone.is-zooming .project-title-accent {
-  display: block;
-  color: var(--color-primary);
+  color: var(--project-title-target-color) !important;
 }
 
 .project-transition-label-clone,
