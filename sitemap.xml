@@ -1,12 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>http://localhost:8000/</loc>
-  </url>
-  <url>
-    <loc>http://localhost:8000/projects/ecommerce.html</loc>
-  </url>
-  <url>
-    <loc>http://localhost:8000/projects/sentiment-analysis.html</loc>
-  </url>
+  <!-- Tambahkan URL HTTPS untuk halaman utama dan kedua studi kasus setelah domain ditentukan. -->
 </urlset>

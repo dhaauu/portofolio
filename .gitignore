@@ -5,3 +5,7 @@
 /saya 2.png
 /localhost-output.log
 /localhost-error.log
+/.sentiment-server-output.log
+/.sentiment-server-error.log
+/tmp/
+/dist/

@@ -4,6 +4,8 @@ Website statis berbasis HTML, CSS, dan JavaScript tanpa library tambahan.
 
 ## Menjalankan di localhost
 
+Klik dua kali `jalankan-portfolio.bat`, atau gunakan:
+
 ```powershell
 cd "D:\Punya Daud\portofolio"
 python -m http.server 8000
@@ -19,10 +21,12 @@ Buka `http://localhost:8000` di browser.
 - `style.css` - seluruh sistem visual dan responsive layout
 - `script.js` - menu mobile, penanda menu aktif, dan animasi ringan
 - `assets/images/` - gambar WebP yang telah dioptimalkan
+- `assets/images/case-studies/` - dokumentasi visual proyek
 - `assets/CV-Hizkia-Daud.pdf` - CV yang dapat diunduh
+- `dist/` - salinan bersih yang siap dipakai untuk deployment
 
 ## Sebelum dipublikasikan
 
-- Ganti URL `localhost` di `sitemap.xml` dan `robots.txt` dengan domain final.
+- Tambahkan domain HTTPS ke canonical URL, metadata Open Graph, `robots.txt`, dan `sitemap.xml`.
 - Tambahkan tautan LinkedIn, GitHub, dan Figma jika sudah tersedia.
-- Ganti visual representasi pada studi kasus dengan screenshot aplikasi asli saat dokumentasi final tersedia.
+- Tambahkan screenshot dan tautan prototipe e-commerce jika sudah tersedia.
