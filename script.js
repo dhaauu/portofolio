@@ -34,11 +34,16 @@ function replaceTransitionText(element, nextText, { eraseDelay = 18, typeDelay =
   erasePreviousCharacter();
 }
 
-function playProjectMotion(element, keyframes, { duration = 900, easing = "cubic-bezier(0.65, 0, 0.35, 1)" } = {}) {
+function playProjectMotion(
+  element,
+  keyframes,
+  { duration = 900, easing = "cubic-bezier(0.65, 0, 0.35, 1)", delay = 0 } = {}
+) {
   return element.animate(keyframes, {
     duration,
     easing,
-    fill: "forwards",
+    delay,
+    fill: "both",
   });
 }
 
@@ -137,7 +142,7 @@ function showPrefetchedProjectPage(destination) {
     requestAnimationFrame(() => {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       document.querySelectorAll(
-        ".project-transition-clone, .project-transition-title-part, .project-transition-label-clone, .project-transition-description-clone"
+        ".project-transition-shell, .project-transition-clone, .project-transition-title-part, .project-transition-label-clone, .project-transition-description-clone"
       ).forEach((element) => element.remove());
       document.body.classList.remove("transitioning-to-projects");
       document.body.style.removeProperty("--transition-header-height");
@@ -170,6 +175,7 @@ if (!reducedMotion) {
 
       event.preventDefault();
       const destination = link.href;
+      const projectCardRect = link.getBoundingClientRect();
       const projectVisual = link.querySelector(".project-teaser-images");
       const projectTitle = document.querySelector("[data-project-title]");
       const projectTitleWord = projectTitle?.querySelector("[data-project-title-word]");
@@ -182,6 +188,7 @@ if (!reducedMotion) {
       const labelRect = projectLabel?.getBoundingClientRect();
       const descriptionRect = projectDescription?.getBoundingClientRect();
       const visualClone = projectVisual?.cloneNode(true);
+      const cardShellClone = link.cloneNode(true);
       const titleWordClone = projectTitleWord?.cloneNode(true);
       const titleAccentClone = projectTitleAccent?.cloneNode(true);
       const labelClone = projectLabel?.cloneNode(true);
@@ -189,6 +196,7 @@ if (!reducedMotion) {
 
       if (
         visualClone && visualRect &&
+        cardShellClone && projectCardRect &&
         titleWordClone && titleWordRect && projectTitleWord &&
         titleAccentClone && titleAccentRect && projectTitleAccent && projectTitle &&
         labelClone && labelRect && projectLabel &&
@@ -241,6 +249,20 @@ if (!reducedMotion) {
         const targetLabelTop = measuredLabelRect
           ? headerHeight + measuredLabelRect.top - measurementRect.top
           : headerHeight + 80;
+        const titleStartsInViewport = titleWordRect.bottom > headerHeight && titleAccentRect.top < window.innerHeight;
+        const labelStartsInViewport = labelRect.bottom > headerHeight && labelRect.top < window.innerHeight;
+
+        cardShellClone.classList.add("project-transition-shell", "is-visible");
+        cardShellClone.removeAttribute("href");
+        cardShellClone.removeAttribute("data-project-transition");
+        cardShellClone.setAttribute("aria-hidden", "true");
+        cardShellClone.style.left = `${projectCardRect.left}px`;
+        cardShellClone.style.top = `${projectCardRect.top}px`;
+        cardShellClone.style.width = `${projectCardRect.width}px`;
+        cardShellClone.style.height = `${projectCardRect.height}px`;
+        cardShellClone.style.transform = "none";
+        document.body.appendChild(cardShellClone);
+
         visualClone.classList.add("project-transition-clone");
         visualClone.style.left = `${visualRect.left}px`;
         visualClone.style.top = `${visualRect.top}px`;
@@ -349,6 +371,14 @@ if (!reducedMotion) {
         const targetTileWidth = Math.max((targetVisualWidth - 12) / 2, 0);
         const targetTileHeight = Math.max((targetVisualHeight - 12) / 2, 0);
         const transitionAnimations = [
+          playProjectMotion(
+            cardShellClone,
+            [
+              { opacity: 1, transform: "scale(1)" },
+              { opacity: 0, transform: "scale(0.985)" },
+            ],
+            { duration: 540, easing: "ease-out", delay: 80 }
+          ),
           playProjectMotion(visualClone, [
             {
               left: `${visualRect.left}px`,
@@ -369,64 +399,149 @@ if (!reducedMotion) {
               boxShadow: "0 0 0 rgba(20, 31, 43, 0)",
             },
           ]),
-          playProjectMotion(titleWordClone, [
-            {
-              left: `${titleWordRect.left}px`,
-              top: `${titleWordRect.top}px`,
-              width: `${titleWordRect.width}px`,
-              fontSize: sourceTitleWordStyle.fontSize,
-              lineHeight: sourceTitleWordStyle.lineHeight,
-              letterSpacing: sourceTitleWordStyle.letterSpacing,
-              color: sourceTitleWordStyle.color,
-            },
-            {
-              left: `${measuredTitleWordRect?.left ?? titleWordRect.left}px`,
-              top: `${targetTitleWordTop}px`,
-              width: `${measuredTitleWordRect?.width ?? titleWordRect.width}px`,
-              fontSize: targetTitleWordStyle?.fontSize ?? sourceTitleWordStyle.fontSize,
-              lineHeight: targetTitleWordStyle?.lineHeight ?? sourceTitleWordStyle.lineHeight,
-              letterSpacing: targetTitleWordStyle?.letterSpacing ?? sourceTitleWordStyle.letterSpacing,
-              color: targetTitleWordStyle?.color ?? sourceTitleWordStyle.color,
-            },
-          ]),
-          playProjectMotion(titleAccentClone, [
-            {
-              left: `${titleAccentRect.left}px`,
-              top: `${titleAccentRect.top}px`,
-              width: `${titleAccentRect.width}px`,
-              fontSize: sourceTitleAccentStyle.fontSize,
-              lineHeight: sourceTitleAccentStyle.lineHeight,
-              letterSpacing: sourceTitleAccentStyle.letterSpacing,
-              color: sourceTitleAccentStyle.color,
-            },
-            {
-              left: `${measuredTitleAccentRect?.left ?? titleAccentRect.left}px`,
-              top: `${targetTitleAccentTop}px`,
-              width: `${measuredTitleAccentRect?.width ?? titleAccentRect.width}px`,
-              fontSize: targetTitleAccentStyle?.fontSize ?? sourceTitleAccentStyle.fontSize,
-              lineHeight: targetTitleAccentStyle?.lineHeight ?? sourceTitleAccentStyle.lineHeight,
-              letterSpacing: targetTitleAccentStyle?.letterSpacing ?? sourceTitleAccentStyle.letterSpacing,
-              color: targetTitleAccentStyle?.color ?? sourceTitleAccentStyle.color,
-            },
-          ]),
-          playProjectMotion(labelClone, [
-            {
-              left: `${labelRect.left}px`,
-              top: `${labelRect.top}px`,
-              width: `${labelRect.width}px`,
-              fontSize: sourceLabelStyle.fontSize,
-              lineHeight: sourceLabelStyle.lineHeight,
-              letterSpacing: sourceLabelStyle.letterSpacing,
-            },
-            {
-              left: `${measuredLabelRect?.left ?? labelRect.left}px`,
-              top: `${targetLabelTop}px`,
-              width: `${measuredLabelRect?.width ?? labelRect.width}px`,
-              fontSize: targetLabelStyle?.fontSize ?? sourceLabelStyle.fontSize,
-              lineHeight: targetLabelStyle?.lineHeight ?? sourceLabelStyle.lineHeight,
-              letterSpacing: targetLabelStyle?.letterSpacing ?? sourceLabelStyle.letterSpacing,
-            },
-          ]),
+          playProjectMotion(
+            titleWordClone,
+            titleStartsInViewport
+              ? [
+                  {
+                    left: `${titleWordRect.left}px`,
+                    top: `${titleWordRect.top}px`,
+                    width: `${titleWordRect.width}px`,
+                    fontSize: sourceTitleWordStyle.fontSize,
+                    lineHeight: sourceTitleWordStyle.lineHeight,
+                    letterSpacing: sourceTitleWordStyle.letterSpacing,
+                    color: sourceTitleWordStyle.color,
+                    opacity: 1,
+                  },
+                  {
+                    left: `${measuredTitleWordRect?.left ?? titleWordRect.left}px`,
+                    top: `${targetTitleWordTop}px`,
+                    width: `${measuredTitleWordRect?.width ?? titleWordRect.width}px`,
+                    fontSize: targetTitleWordStyle?.fontSize ?? sourceTitleWordStyle.fontSize,
+                    lineHeight: targetTitleWordStyle?.lineHeight ?? sourceTitleWordStyle.lineHeight,
+                    letterSpacing: targetTitleWordStyle?.letterSpacing ?? sourceTitleWordStyle.letterSpacing,
+                    color: targetTitleWordStyle?.color ?? sourceTitleWordStyle.color,
+                    opacity: 1,
+                  },
+                ]
+              : [
+                  {
+                    left: `${measuredTitleWordRect?.left ?? titleWordRect.left}px`,
+                    top: `${targetTitleWordTop + 14}px`,
+                    width: `${measuredTitleWordRect?.width ?? titleWordRect.width}px`,
+                    fontSize: targetTitleWordStyle?.fontSize ?? sourceTitleWordStyle.fontSize,
+                    lineHeight: targetTitleWordStyle?.lineHeight ?? sourceTitleWordStyle.lineHeight,
+                    letterSpacing: targetTitleWordStyle?.letterSpacing ?? sourceTitleWordStyle.letterSpacing,
+                    color: targetTitleWordStyle?.color ?? sourceTitleWordStyle.color,
+                    opacity: 0,
+                  },
+                  {
+                    left: `${measuredTitleWordRect?.left ?? titleWordRect.left}px`,
+                    top: `${targetTitleWordTop}px`,
+                    width: `${measuredTitleWordRect?.width ?? titleWordRect.width}px`,
+                    fontSize: targetTitleWordStyle?.fontSize ?? sourceTitleWordStyle.fontSize,
+                    lineHeight: targetTitleWordStyle?.lineHeight ?? sourceTitleWordStyle.lineHeight,
+                    letterSpacing: targetTitleWordStyle?.letterSpacing ?? sourceTitleWordStyle.letterSpacing,
+                    color: targetTitleWordStyle?.color ?? sourceTitleWordStyle.color,
+                    opacity: 1,
+                  },
+                ],
+            titleStartsInViewport ? {} : { duration: 520, delay: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+          ),
+          playProjectMotion(
+            titleAccentClone,
+            titleStartsInViewport
+              ? [
+                  {
+                    left: `${titleAccentRect.left}px`,
+                    top: `${titleAccentRect.top}px`,
+                    width: `${titleAccentRect.width}px`,
+                    fontSize: sourceTitleAccentStyle.fontSize,
+                    lineHeight: sourceTitleAccentStyle.lineHeight,
+                    letterSpacing: sourceTitleAccentStyle.letterSpacing,
+                    color: sourceTitleAccentStyle.color,
+                    opacity: 1,
+                  },
+                  {
+                    left: `${measuredTitleAccentRect?.left ?? titleAccentRect.left}px`,
+                    top: `${targetTitleAccentTop}px`,
+                    width: `${measuredTitleAccentRect?.width ?? titleAccentRect.width}px`,
+                    fontSize: targetTitleAccentStyle?.fontSize ?? sourceTitleAccentStyle.fontSize,
+                    lineHeight: targetTitleAccentStyle?.lineHeight ?? sourceTitleAccentStyle.lineHeight,
+                    letterSpacing: targetTitleAccentStyle?.letterSpacing ?? sourceTitleAccentStyle.letterSpacing,
+                    color: targetTitleAccentStyle?.color ?? sourceTitleAccentStyle.color,
+                    opacity: 1,
+                  },
+                ]
+              : [
+                  {
+                    left: `${measuredTitleAccentRect?.left ?? titleAccentRect.left}px`,
+                    top: `${targetTitleAccentTop + 14}px`,
+                    width: `${measuredTitleAccentRect?.width ?? titleAccentRect.width}px`,
+                    fontSize: targetTitleAccentStyle?.fontSize ?? sourceTitleAccentStyle.fontSize,
+                    lineHeight: targetTitleAccentStyle?.lineHeight ?? sourceTitleAccentStyle.lineHeight,
+                    letterSpacing: targetTitleAccentStyle?.letterSpacing ?? sourceTitleAccentStyle.letterSpacing,
+                    color: targetTitleAccentStyle?.color ?? sourceTitleAccentStyle.color,
+                    opacity: 0,
+                  },
+                  {
+                    left: `${measuredTitleAccentRect?.left ?? titleAccentRect.left}px`,
+                    top: `${targetTitleAccentTop}px`,
+                    width: `${measuredTitleAccentRect?.width ?? titleAccentRect.width}px`,
+                    fontSize: targetTitleAccentStyle?.fontSize ?? sourceTitleAccentStyle.fontSize,
+                    lineHeight: targetTitleAccentStyle?.lineHeight ?? sourceTitleAccentStyle.lineHeight,
+                    letterSpacing: targetTitleAccentStyle?.letterSpacing ?? sourceTitleAccentStyle.letterSpacing,
+                    color: targetTitleAccentStyle?.color ?? sourceTitleAccentStyle.color,
+                    opacity: 1,
+                  },
+                ],
+            titleStartsInViewport ? {} : { duration: 520, delay: 310, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+          ),
+          playProjectMotion(
+            labelClone,
+            labelStartsInViewport
+              ? [
+                  {
+                    left: `${labelRect.left}px`,
+                    top: `${labelRect.top}px`,
+                    width: `${labelRect.width}px`,
+                    fontSize: sourceLabelStyle.fontSize,
+                    lineHeight: sourceLabelStyle.lineHeight,
+                    letterSpacing: sourceLabelStyle.letterSpacing,
+                    opacity: 1,
+                  },
+                  {
+                    left: `${measuredLabelRect?.left ?? labelRect.left}px`,
+                    top: `${targetLabelTop}px`,
+                    width: `${measuredLabelRect?.width ?? labelRect.width}px`,
+                    fontSize: targetLabelStyle?.fontSize ?? sourceLabelStyle.fontSize,
+                    lineHeight: targetLabelStyle?.lineHeight ?? sourceLabelStyle.lineHeight,
+                    letterSpacing: targetLabelStyle?.letterSpacing ?? sourceLabelStyle.letterSpacing,
+                    opacity: 1,
+                  },
+                ]
+              : [
+                  {
+                    left: `${measuredLabelRect?.left ?? labelRect.left}px`,
+                    top: `${targetLabelTop + 8}px`,
+                    width: `${measuredLabelRect?.width ?? labelRect.width}px`,
+                    fontSize: targetLabelStyle?.fontSize ?? sourceLabelStyle.fontSize,
+                    lineHeight: targetLabelStyle?.lineHeight ?? sourceLabelStyle.lineHeight,
+                    letterSpacing: targetLabelStyle?.letterSpacing ?? sourceLabelStyle.letterSpacing,
+                    opacity: 0,
+                  },
+                  {
+                    left: `${measuredLabelRect?.left ?? labelRect.left}px`,
+                    top: `${targetLabelTop}px`,
+                    width: `${measuredLabelRect?.width ?? labelRect.width}px`,
+                    fontSize: targetLabelStyle?.fontSize ?? sourceLabelStyle.fontSize,
+                    lineHeight: targetLabelStyle?.lineHeight ?? sourceLabelStyle.lineHeight,
+                    letterSpacing: targetLabelStyle?.letterSpacing ?? sourceLabelStyle.letterSpacing,
+                    opacity: 1,
+                  },
+                ],
+            labelStartsInViewport ? {} : { duration: 420, delay: 180, easing: "ease-out" }
+          ),
           playProjectMotion(
             descriptionClone,
             [{ opacity: 1 }, { opacity: 0 }],
