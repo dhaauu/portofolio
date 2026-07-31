@@ -34,6 +34,14 @@ function replaceTransitionText(element, nextText, { eraseDelay = 18, typeDelay =
   erasePreviousCharacter();
 }
 
+function playProjectMotion(element, keyframes, { duration = 900, easing = "cubic-bezier(0.65, 0, 0.35, 1)" } = {}) {
+  return element.animate(keyframes, {
+    duration,
+    easing,
+    fill: "forwards",
+  });
+}
+
 function revealBackBrand() {
   const brand = document.querySelector(".brand");
   if (!brand) return;
@@ -245,6 +253,7 @@ if (!reducedMotion) {
         document.body.appendChild(visualClone);
 
         const cloneRect = visualClone.getBoundingClientRect();
+        const visualCloneStyle = getComputedStyle(visualClone);
         const cloneTiles = [...visualClone.children];
         const initialTileRects = cloneTiles.map((tile) => tile.getBoundingClientRect());
 
@@ -334,21 +343,130 @@ if (!reducedMotion) {
         revealBackBrand();
         replaceTransitionText(labelClone, "Portfolio / Selected Works");
 
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            visualClone?.classList.add("is-zooming");
-            titleWordClone?.classList.add("is-zooming");
-            titleAccentClone?.classList.add("is-zooming");
-            labelClone?.classList.add("is-zooming");
-            descriptionClone?.classList.add("is-fading-out");
-          });
+        const targetVisualLeft = measuredVisualRect?.left ?? visualRect.left;
+        const targetVisualWidth = measuredVisualRect?.width ?? visualRect.width;
+        const targetVisualHeight = measuredVisualRect?.height ?? visualRect.height;
+        const targetTileWidth = Math.max((targetVisualWidth - 12) / 2, 0);
+        const targetTileHeight = Math.max((targetVisualHeight - 12) / 2, 0);
+        const transitionAnimations = [
+          playProjectMotion(visualClone, [
+            {
+              left: `${visualRect.left}px`,
+              top: `${visualRect.top}px`,
+              width: `${visualRect.width}px`,
+              height: `${visualRect.height}px`,
+              padding: visualCloneStyle.padding,
+              borderRadius: visualCloneStyle.borderRadius,
+              boxShadow: visualCloneStyle.boxShadow,
+            },
+            {
+              left: `${targetVisualLeft}px`,
+              top: `${targetVisualTop}px`,
+              width: `${targetVisualWidth}px`,
+              height: `${targetVisualHeight}px`,
+              padding: "0px",
+              borderRadius: "8px",
+              boxShadow: "0 0 0 rgba(20, 31, 43, 0)",
+            },
+          ]),
+          playProjectMotion(titleWordClone, [
+            {
+              left: `${titleWordRect.left}px`,
+              top: `${titleWordRect.top}px`,
+              width: `${titleWordRect.width}px`,
+              fontSize: sourceTitleWordStyle.fontSize,
+              lineHeight: sourceTitleWordStyle.lineHeight,
+              letterSpacing: sourceTitleWordStyle.letterSpacing,
+              color: sourceTitleWordStyle.color,
+            },
+            {
+              left: `${measuredTitleWordRect?.left ?? titleWordRect.left}px`,
+              top: `${targetTitleWordTop}px`,
+              width: `${measuredTitleWordRect?.width ?? titleWordRect.width}px`,
+              fontSize: targetTitleWordStyle?.fontSize ?? sourceTitleWordStyle.fontSize,
+              lineHeight: targetTitleWordStyle?.lineHeight ?? sourceTitleWordStyle.lineHeight,
+              letterSpacing: targetTitleWordStyle?.letterSpacing ?? sourceTitleWordStyle.letterSpacing,
+              color: targetTitleWordStyle?.color ?? sourceTitleWordStyle.color,
+            },
+          ]),
+          playProjectMotion(titleAccentClone, [
+            {
+              left: `${titleAccentRect.left}px`,
+              top: `${titleAccentRect.top}px`,
+              width: `${titleAccentRect.width}px`,
+              fontSize: sourceTitleAccentStyle.fontSize,
+              lineHeight: sourceTitleAccentStyle.lineHeight,
+              letterSpacing: sourceTitleAccentStyle.letterSpacing,
+              color: sourceTitleAccentStyle.color,
+            },
+            {
+              left: `${measuredTitleAccentRect?.left ?? titleAccentRect.left}px`,
+              top: `${targetTitleAccentTop}px`,
+              width: `${measuredTitleAccentRect?.width ?? titleAccentRect.width}px`,
+              fontSize: targetTitleAccentStyle?.fontSize ?? sourceTitleAccentStyle.fontSize,
+              lineHeight: targetTitleAccentStyle?.lineHeight ?? sourceTitleAccentStyle.lineHeight,
+              letterSpacing: targetTitleAccentStyle?.letterSpacing ?? sourceTitleAccentStyle.letterSpacing,
+              color: targetTitleAccentStyle?.color ?? sourceTitleAccentStyle.color,
+            },
+          ]),
+          playProjectMotion(labelClone, [
+            {
+              left: `${labelRect.left}px`,
+              top: `${labelRect.top}px`,
+              width: `${labelRect.width}px`,
+              fontSize: sourceLabelStyle.fontSize,
+              lineHeight: sourceLabelStyle.lineHeight,
+              letterSpacing: sourceLabelStyle.letterSpacing,
+            },
+            {
+              left: `${measuredLabelRect?.left ?? labelRect.left}px`,
+              top: `${targetLabelTop}px`,
+              width: `${measuredLabelRect?.width ?? labelRect.width}px`,
+              fontSize: targetLabelStyle?.fontSize ?? sourceLabelStyle.fontSize,
+              lineHeight: targetLabelStyle?.lineHeight ?? sourceLabelStyle.lineHeight,
+              letterSpacing: targetLabelStyle?.letterSpacing ?? sourceLabelStyle.letterSpacing,
+            },
+          ]),
+          playProjectMotion(
+            descriptionClone,
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: 260, easing: "ease-out" }
+          ),
+        ];
+
+        cloneTiles.forEach((tile, index) => {
+          const initialRect = initialTileRects[index];
+          const column = index % 2;
+          const row = Math.floor(index / 2);
+          tile.style.borderStyle = "solid";
+          tile.style.borderColor = "var(--color-border)";
+          transitionAnimations.push(
+            playProjectMotion(tile, [
+              {
+                left: `${initialRect.left - cloneRect.left}px`,
+                top: `${initialRect.top - cloneRect.top}px`,
+                width: `${initialRect.width}px`,
+                height: `${initialRect.height}px`,
+                borderWidth: "0px",
+                borderRadius: getComputedStyle(tile).borderRadius,
+              },
+              {
+                left: `${column * (targetTileWidth + 12)}px`,
+                top: `${row * (targetTileHeight + 12)}px`,
+                width: `${targetTileWidth}px`,
+                height: `${targetTileHeight}px`,
+                borderWidth: "1px",
+                borderRadius: "8px",
+              },
+            ])
+          );
         });
 
-        window.setTimeout(() => {
+        Promise.allSettled(transitionAnimations.map((animation) => animation.finished)).then(() => {
           if (!showPrefetchedProjectPage(destination)) {
             window.location.href = destination;
           }
-        }, 780);
+        });
       } else {
         window.location.href = destination;
       }
