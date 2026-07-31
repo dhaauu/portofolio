@@ -127,9 +127,6 @@ function showPrefetchedProjectPage(destination) {
     element.textContent = new Date().getFullYear();
   });
 
-  const incomingDescription = document.querySelector(".projects-hero-copy [data-project-description]");
-  incomingDescription?.classList.add("project-description-entering");
-
   history.pushState({ page: "projects" }, "", destination);
   renderedPathname = window.location.pathname;
   const root = document.documentElement;
@@ -146,7 +143,6 @@ function showPrefetchedProjectPage(destination) {
       ).forEach((element) => element.remove());
       document.body.classList.remove("transitioning-to-projects");
       document.body.style.removeProperty("--transition-header-height");
-      incomingDescription?.classList.remove("project-description-entering");
       root.style.scrollBehavior = previousScrollBehavior;
     });
   });
@@ -159,7 +155,7 @@ window.addEventListener("popstate", () => {
   }
 });
 
-if (!reducedMotion) {
+if (false && !reducedMotion) {
   projectTransitionLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
       if (
@@ -585,6 +581,72 @@ if (!reducedMotion) {
       } else {
         window.location.href = destination;
       }
+    });
+  });
+}
+
+function createProjectPageSnapshot() {
+  const currentMain = document.querySelector("main");
+  const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+  if (!currentMain) return null;
+
+  const mainRect = currentMain.getBoundingClientRect();
+  const layer = document.createElement("div");
+  const snapshot = currentMain.cloneNode(true);
+  layer.className = "project-page-snapshot";
+  layer.style.top = `${headerBottom}px`;
+  layer.setAttribute("aria-hidden", "true");
+  snapshot.removeAttribute("id");
+  snapshot.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+  snapshot.style.position = "absolute";
+  snapshot.style.top = `${mainRect.top - headerBottom}px`;
+  snapshot.style.left = `${mainRect.left}px`;
+  snapshot.style.width = `${mainRect.width}px`;
+  snapshot.style.margin = "0";
+  layer.appendChild(snapshot);
+  document.body.appendChild(layer);
+  return layer;
+}
+
+if (!reducedMotion) {
+  projectTransitionLinks.forEach((link) => {
+    link.addEventListener("click", async (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      const destination = link.href;
+      if (!prefetchedProjectDocument) {
+        window.location.href = destination;
+        return;
+      }
+
+      const pageSnapshot = createProjectPageSnapshot();
+      revealBackBrand();
+      if (!showPrefetchedProjectPage(destination)) {
+        pageSnapshot?.remove();
+        window.location.href = destination;
+        return;
+      }
+      const incomingMain = document.querySelector("main");
+      if (pageSnapshot?.animate && incomingMain) {
+        await pageSnapshot.animate(
+          [
+            { clipPath: "inset(0 0 0 0)" },
+            { clipPath: "inset(0 100% 0 0)" },
+          ],
+          { duration: 680, easing: "cubic-bezier(0.76, 0, 0.24, 1)", fill: "forwards" }
+        ).finished;
+      }
+      pageSnapshot?.remove();
     });
   });
 }
