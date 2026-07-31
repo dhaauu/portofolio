@@ -738,6 +738,8 @@ if (!reducedMotion) {
       placeAtSource(wordClone, sourceWordRect);
       placeAtSource(accentClone, sourceAccentRect);
       placeAtSource(labelClone, sourceLabelRect);
+      wordClone.style.height = "auto";
+      accentClone.style.height = "auto";
       applyTextStyle(wordClone, getComputedStyle(sourceWord));
       applyTextStyle(accentClone, getComputedStyle(sourceAccent));
       applyTextStyle(labelClone, getComputedStyle(sourceLabel));
@@ -792,6 +794,10 @@ if (!reducedMotion) {
       const sourceWordStyle = readTextStyle(sourceWord);
       const sourceAccentStyle = readTextStyle(sourceAccent);
       const sourceLabelStyle = readTextStyle(sourceLabel);
+      const sourceWordMotionStyle = { ...sourceWordStyle, lineHeight: `${sourceWordRect.height}px` };
+      const sourceAccentMotionStyle = { ...sourceAccentStyle, lineHeight: `${sourceAccentRect.height}px` };
+      const targetWordMotionStyle = { ...targetWordStyle, lineHeight: `${targetWordRect.height}px` };
+      const targetAccentMotionStyle = { ...targetAccentStyle, lineHeight: `${targetAccentRect.height}px` };
       const wordIsVisible = sourceWordRect.bottom > headerBottom && sourceWordRect.top < window.innerHeight;
       const accentIsVisible = sourceAccentRect.bottom > headerBottom && sourceAccentRect.top < window.innerHeight;
       const labelIsVisible = sourceLabelRect.bottom > headerBottom && sourceLabelRect.top < window.innerHeight;
@@ -876,8 +882,8 @@ if (!reducedMotion) {
           : [start, end];
         animations.push(playProjectMotion(clone, frames, { duration, easing }));
       };
-      animateTitlePart(wordClone, sourceWordRect, sourceWordStyle, targetWordBox, targetWordStyle, wordIsVisible, "word");
-      animateTitlePart(accentClone, sourceAccentRect, sourceAccentStyle, targetAccentBox, targetAccentStyle, accentIsVisible, "accent");
+      animateTitlePart(wordClone, sourceWordRect, sourceWordMotionStyle, targetWordBox, targetWordMotionStyle, wordIsVisible, "word");
+      animateTitlePart(accentClone, sourceAccentRect, sourceAccentMotionStyle, targetAccentBox, targetAccentMotionStyle, accentIsVisible, "accent");
       animateTitlePart(labelClone, sourceLabelRect, sourceLabelStyle, targetLabelBox, targetLabelStyle, labelIsVisible, "label");
 
       animations.push(playProjectMotion(copyClone, [
