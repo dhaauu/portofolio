@@ -72,7 +72,13 @@ function showPrefetchedProjectPage(destination) {
     contact: "index.html#contact",
   };
 
-  document.querySelector(".brand")?.setAttribute("href", "index.html#home");
+  const brand = document.querySelector(".brand");
+  if (brand) {
+    brand.setAttribute("href", "index.html#home");
+    brand.setAttribute("aria-label", "Kembali ke halaman utama");
+    brand.classList.add("has-back");
+    brand.innerHTML = '<span class="brand-back-icon" aria-hidden="true">&larr;</span>Hizkia<span>.</span>';
+  }
   document.querySelectorAll(".nav-links [data-section]").forEach((navLink) => {
     const section = navLink.dataset.section;
     if (pageLinks[section]) navLink.setAttribute("href", pageLinks[section]);
@@ -102,6 +108,7 @@ function showPrefetchedProjectPage(destination) {
         ".project-transition-clone, .project-transition-title-clone, .project-transition-label-clone, .project-transition-description-clone"
       ).forEach((element) => element.remove());
       document.body.classList.remove("transitioning-to-projects");
+      document.body.style.removeProperty("--transition-header-height");
       root.style.scrollBehavior = previousScrollBehavior;
     });
   });
@@ -269,6 +276,7 @@ if (!reducedMotion) {
         projectTitle.style.visibility = "hidden";
         projectLabel.style.visibility = "hidden";
         projectDescription.style.visibility = "hidden";
+        document.body.style.setProperty("--transition-header-height", `${headerHeight}px`);
         document.body.classList.add("transitioning-to-projects");
         replaceTransitionLabel(labelClone, "Portfolio / Selected Works");
 
