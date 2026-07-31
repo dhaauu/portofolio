@@ -320,10 +320,10 @@ section {
   position: relative;
   justify-self: end;
   width: min(100%, 430px);
-  aspect-ratio: 5 / 7;
+  aspect-ratio: 487 / 571;
   overflow: hidden;
   border-radius: var(--radius-md);
-  background: linear-gradient(150deg, #edf6fb 0 54%, #d4e7f2 54% 100%);
+  background: #eaf4fa;
   box-shadow: var(--shadow-card);
 }
 
@@ -332,34 +332,6 @@ section {
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-}
-
-.photo-status {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  left: 16px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 12px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.92);
-  color: #424a53;
-  font-size: 0.7rem;
-  font-weight: 600;
-  backdrop-filter: blur(10px);
-}
-
-.status-dot {
-  flex: 0 0 auto;
-  width: 8px;
-  height: 8px;
-  border: 2px solid #d9f4e3;
-  border-radius: 50%;
-  background: #29a85c;
-  box-shadow: 0 0 0 3px #d9f4e3;
 }
 
 .selected-work {
