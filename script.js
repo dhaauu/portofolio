@@ -7,6 +7,7 @@ const sections = [...document.querySelectorAll("main section[id]")];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const projectTransitionLinks = [...document.querySelectorAll("[data-project-transition]")];
 let prefetchedProjectDocument = null;
+let renderedPathname = window.location.pathname;
 
 if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
@@ -113,7 +114,11 @@ function showPrefetchedProjectPage(destination) {
     element.textContent = new Date().getFullYear();
   });
 
+  const incomingDescription = document.querySelector(".projects-hero-copy [data-project-description]");
+  incomingDescription?.classList.add("project-description-entering");
+
   history.pushState({ page: "projects" }, "", destination);
+  renderedPathname = window.location.pathname;
   const root = document.documentElement;
   const previousScrollBehavior = root.style.scrollBehavior;
   root.style.scrollBehavior = "auto";
@@ -128,6 +133,7 @@ function showPrefetchedProjectPage(destination) {
       ).forEach((element) => element.remove());
       document.body.classList.remove("transitioning-to-projects");
       document.body.style.removeProperty("--transition-header-height");
+      incomingDescription?.classList.remove("project-description-entering");
       root.style.scrollBehavior = previousScrollBehavior;
     });
   });
@@ -135,7 +141,9 @@ function showPrefetchedProjectPage(destination) {
 }
 
 window.addEventListener("popstate", () => {
-  window.location.reload();
+  if (window.location.pathname !== renderedPathname) {
+    window.location.reload();
+  }
 });
 
 if (!reducedMotion) {
@@ -202,15 +210,12 @@ if (!reducedMotion) {
         const measuredTitleWord = measurement.querySelector("[data-measured-project-title-word]");
         const measuredTitleAccent = measurement.querySelector("[data-measured-project-title-accent]");
         const measuredLabel = measurement.querySelector("[data-measured-project-label]");
-        const measuredDescription = measurement.querySelector("[data-measured-project-description]");
         const measuredTitleWordRect = measuredTitleWord?.getBoundingClientRect();
         const measuredTitleAccentRect = measuredTitleAccent?.getBoundingClientRect();
         const measuredLabelRect = measuredLabel?.getBoundingClientRect();
-        const measuredDescriptionRect = measuredDescription?.getBoundingClientRect();
         const targetTitleWordStyle = measuredTitleWord ? getComputedStyle(measuredTitleWord) : null;
         const targetTitleAccentStyle = measuredTitleAccent ? getComputedStyle(measuredTitleAccent) : null;
         const targetLabelStyle = measuredLabel ? getComputedStyle(measuredLabel) : null;
-        const targetDescriptionStyle = measuredDescription ? getComputedStyle(measuredDescription) : null;
         const sourceTitleWordStyle = getComputedStyle(projectTitleWord);
         const sourceTitleAccentStyle = getComputedStyle(projectTitleAccent);
         const sourceLabelStyle = getComputedStyle(projectLabel);
@@ -228,10 +233,6 @@ if (!reducedMotion) {
         const targetLabelTop = measuredLabelRect
           ? headerHeight + measuredLabelRect.top - measurementRect.top
           : headerHeight + 80;
-        const targetDescriptionTop = measuredDescriptionRect
-          ? headerHeight + measuredDescriptionRect.top - measurementRect.top
-          : headerHeight + 400;
-
         visualClone.classList.add("project-transition-clone");
         visualClone.style.left = `${visualRect.left}px`;
         visualClone.style.top = `${visualRect.top}px`;
@@ -321,12 +322,6 @@ if (!reducedMotion) {
         descriptionClone.style.fontSize = sourceDescriptionStyle.fontSize;
         descriptionClone.style.lineHeight = sourceDescriptionStyle.lineHeight;
         descriptionClone.style.color = sourceDescriptionStyle.color;
-        descriptionClone.style.setProperty("--project-description-target-left", `${measuredDescriptionRect?.left ?? descriptionRect.left}px`);
-        descriptionClone.style.setProperty("--project-description-target-top", `${targetDescriptionTop}px`);
-        descriptionClone.style.setProperty("--project-description-target-width", `${measuredDescriptionRect?.width ?? descriptionRect.width}px`);
-        descriptionClone.style.setProperty("--project-description-target-size", targetDescriptionStyle?.fontSize ?? sourceDescriptionStyle.fontSize);
-        descriptionClone.style.setProperty("--project-description-target-line", targetDescriptionStyle?.lineHeight ?? sourceDescriptionStyle.lineHeight);
-        descriptionClone.style.setProperty("--project-description-target-color", targetDescriptionStyle?.color ?? sourceDescriptionStyle.color);
         document.body.appendChild(descriptionClone);
         measurement.remove();
 
@@ -338,11 +333,6 @@ if (!reducedMotion) {
         document.body.classList.add("transitioning-to-projects");
         revealBackBrand();
         replaceTransitionText(labelClone, "Portfolio / Selected Works");
-        replaceTransitionText(
-          descriptionClone,
-          "Kumpulan karya desain grafis yang saya buat sebagai ruang untuk mengeksplorasi tipografi, komposisi, warna, dan pengolahan foto.",
-          { eraseDelay: 2, typeDelay: 2, pauseDelay: 20 }
-        );
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
@@ -350,7 +340,7 @@ if (!reducedMotion) {
             titleWordClone?.classList.add("is-zooming");
             titleAccentClone?.classList.add("is-zooming");
             labelClone?.classList.add("is-zooming");
-            descriptionClone?.classList.add("is-zooming");
+            descriptionClone?.classList.add("is-fading-out");
           });
         });
 

@@ -1146,22 +1146,19 @@ section {
 }
 
 .project-transition-description-clone {
-  transition:
-    left 700ms cubic-bezier(0.76, 0, 0.24, 1),
-    top 700ms cubic-bezier(0.76, 0, 0.24, 1),
-    width 700ms cubic-bezier(0.76, 0, 0.24, 1),
-    color 700ms ease,
-    font-size 700ms cubic-bezier(0.76, 0, 0.24, 1),
-    line-height 700ms cubic-bezier(0.76, 0, 0.24, 1);
+  transition: opacity 280ms ease;
 }
 
-.project-transition-description-clone.is-zooming {
-  top: var(--project-description-target-top) !important;
-  left: var(--project-description-target-left) !important;
-  width: var(--project-description-target-width) !important;
-  color: var(--project-description-target-color) !important;
-  font-size: var(--project-description-target-size) !important;
-  line-height: var(--project-description-target-line) !important;
+.project-transition-description-clone.is-fading-out {
+  opacity: 0;
+}
+
+.projects-hero-copy [data-project-description] {
+  transition: opacity 360ms ease;
+}
+
+.projects-hero-copy [data-project-description].project-description-entering {
+  opacity: 0;
 }
 
 .transitioning-to-projects::before {
