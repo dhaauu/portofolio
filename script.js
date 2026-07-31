@@ -7,14 +7,6 @@ const sections = [...document.querySelectorAll("main section[id]")];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const projectTransitionLinks = [...document.querySelectorAll("[data-project-transition]")];
 
-function createTransitionGlass(mode) {
-  const glass = document.createElement("div");
-  glass.className = `page-transition-glass ${mode}`;
-  glass.setAttribute("aria-hidden", "true");
-  document.body.appendChild(glass);
-  return glass;
-}
-
 if (!reducedMotion) {
   projectTransitionLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
@@ -32,52 +24,52 @@ if (!reducedMotion) {
       event.preventDefault();
       const destination = link.href;
       const projectVisual = link.querySelector(".project-teaser-images");
+      const projectTitle = document.querySelector("[data-project-title]");
       const visualRect = projectVisual?.getBoundingClientRect();
+      const titleRect = projectTitle?.getBoundingClientRect();
       const visualClone = projectVisual?.cloneNode(true);
+      const titleClone = projectTitle?.cloneNode(true);
 
-      if (visualClone && visualRect) {
-        const viewportWidth = document.documentElement.clientWidth;
-        const viewportHeight = document.documentElement.clientHeight;
-        const isDesktop = viewportWidth > 820;
-        const containerRect = link.closest(".container")?.getBoundingClientRect();
-        const containerWidth = containerRect?.width ?? Math.min(viewportWidth - 48, 1240);
-        const containerLeft = containerRect?.left ?? (viewportWidth - containerWidth) / 2;
+      if (visualClone && visualRect && titleClone && titleRect && projectTitle) {
         const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 76;
-        const gridGap = Math.min(120, Math.max(50, viewportWidth * 0.08));
-        const availableGridWidth = containerWidth - gridGap;
-        let measuredTargetRect;
+        const measurement = document.createElement("div");
+        measurement.className = "projects-hero container";
+        measurement.style.visibility = "hidden";
+        measurement.style.pointerEvents = "none";
+        measurement.innerHTML = `
+          <div class="projects-hero-copy">
+            <p class="eyebrow">Portfolio / Selected Works</p>
+            <h1 data-measured-project-title>Proyek<br><span>saya.</span></h1>
+            <p>Kumpulan karya desain grafis yang saya buat sebagai ruang untuk mengeksplorasi tipografi, komposisi, warna, dan pengolahan foto.</p>
+            <a class="scroll-cue" href="#highlight">Lihat karya <span>&darr;</span></a>
+          </div>
+          <div class="projects-hero-collage"></div>
+        `;
+        document.body.appendChild(measurement);
 
-        if (isDesktop) {
-          const measurement = document.createElement("div");
-          measurement.className = "projects-hero container";
-          measurement.style.visibility = "hidden";
-          measurement.style.pointerEvents = "none";
-          measurement.innerHTML = '<div class="projects-hero-copy"></div><div class="projects-hero-collage"></div>';
-          document.body.appendChild(measurement);
-          measuredTargetRect = measurement.lastElementChild?.getBoundingClientRect();
-          measurement.remove();
-        }
+        const measurementRect = measurement.getBoundingClientRect();
+        const measuredVisualRect = measurement.lastElementChild?.getBoundingClientRect();
+        const measuredTitle = measurement.querySelector("[data-measured-project-title]");
+        const measuredTitleRect = measuredTitle?.getBoundingClientRect();
+        const targetTitleStyle = measuredTitle ? getComputedStyle(measuredTitle) : null;
+        const sourceTitleStyle = getComputedStyle(projectTitle);
 
-        const targetWidth = isDesktop
-          ? measuredTargetRect?.width ?? availableGridWidth * 0.61
-          : viewportWidth;
-        const targetLeft = isDesktop
-          ? measuredTargetRect?.left ?? containerLeft + availableGridWidth * 0.39 + gridGap
-          : 0;
-        const targetTop = isDesktop ? headerHeight : 0;
-        const targetHeight = isDesktop
-          ? measuredTargetRect?.height ?? Math.max(600, viewportHeight - 76)
-          : viewportHeight;
+        const targetVisualTop = measuredVisualRect
+          ? headerHeight + measuredVisualRect.top - measurementRect.top
+          : headerHeight;
+        const targetTitleTop = measuredTitleRect
+          ? headerHeight + measuredTitleRect.top - measurementRect.top
+          : headerHeight + 120;
 
         visualClone.classList.add("project-transition-clone");
         visualClone.style.left = `${visualRect.left}px`;
         visualClone.style.top = `${visualRect.top}px`;
         visualClone.style.width = `${visualRect.width}px`;
         visualClone.style.height = `${visualRect.height}px`;
-        visualClone.style.setProperty("--project-target-left", `${targetLeft}px`);
-        visualClone.style.setProperty("--project-target-top", `${targetTop}px`);
-        visualClone.style.setProperty("--project-target-width", `${targetWidth}px`);
-        visualClone.style.setProperty("--project-target-height", `${targetHeight}px`);
+        visualClone.style.setProperty("--project-target-left", `${measuredVisualRect?.left ?? visualRect.left}px`);
+        visualClone.style.setProperty("--project-target-top", `${targetVisualTop}px`);
+        visualClone.style.setProperty("--project-target-width", `${measuredVisualRect?.width ?? visualRect.width}px`);
+        visualClone.style.setProperty("--project-target-height", `${measuredVisualRect?.height ?? visualRect.height}px`);
         document.body.appendChild(visualClone);
 
         const cloneRect = visualClone.getBoundingClientRect();
@@ -92,47 +84,44 @@ if (!reducedMotion) {
           tile.style.height = `${tileRect.height}px`;
           tile.style.position = "absolute";
         });
-      }
 
-      sessionStorage.setItem("project-page-transition", "true");
-      document.body.classList.add("transitioning-to-projects");
-      const glass = createTransitionGlass("is-rising");
+        titleClone.innerHTML = '<span>Proyek</span><span class="project-title-accent"> saya.</span>';
+        titleClone.classList.add("project-transition-title-clone");
+        titleClone.style.left = `${titleRect.left}px`;
+        titleClone.style.top = `${titleRect.top}px`;
+        titleClone.style.width = `${titleRect.width}px`;
+        titleClone.style.fontSize = sourceTitleStyle.fontSize;
+        titleClone.style.lineHeight = sourceTitleStyle.lineHeight;
+        titleClone.style.fontWeight = sourceTitleStyle.fontWeight;
+        titleClone.style.letterSpacing = sourceTitleStyle.letterSpacing;
+        titleClone.style.setProperty("--project-title-target-left", `${measuredTitleRect?.left ?? titleRect.left}px`);
+        titleClone.style.setProperty("--project-title-target-top", `${targetTitleTop}px`);
+        titleClone.style.setProperty("--project-title-target-width", `${measuredTitleRect?.width ?? titleRect.width}px`);
+        titleClone.style.setProperty("--project-title-target-size", targetTitleStyle?.fontSize ?? sourceTitleStyle.fontSize);
+        titleClone.style.setProperty("--project-title-target-line", targetTitleStyle?.lineHeight ?? sourceTitleStyle.lineHeight);
+        titleClone.style.setProperty("--project-title-target-spacing", targetTitleStyle?.letterSpacing ?? sourceTitleStyle.letterSpacing);
+        document.body.appendChild(titleClone);
+        measurement.remove();
 
-      requestAnimationFrame(() => {
+        projectVisual.style.visibility = "hidden";
+        projectTitle.style.visibility = "hidden";
+        document.body.classList.add("transitioning-to-projects");
+
         requestAnimationFrame(() => {
-          glass.classList.add("is-active");
-          window.setTimeout(() => {
+          requestAnimationFrame(() => {
             visualClone?.classList.add("is-zooming");
-          }, 180);
+            titleClone?.classList.add("is-zooming");
+          });
         });
-      });
 
-      window.setTimeout(() => {
+        window.setTimeout(() => {
+          window.location.href = destination;
+        }, 850);
+      } else {
         window.location.href = destination;
-      }, 1000);
+      }
     });
   });
-
-  if (
-    document.body &&
-    document.querySelector(".projects-hero") &&
-    sessionStorage.getItem("project-page-transition") === "true"
-  ) {
-    sessionStorage.removeItem("project-page-transition");
-    document.body.classList.add("arriving-at-projects");
-    const glass = createTransitionGlass("is-clearing");
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        glass.classList.add("is-active");
-      });
-    });
-
-    window.setTimeout(() => {
-      glass.remove();
-      document.body.classList.remove("arriving-at-projects");
-    }, 1050);
-  }
 }
 
 document.querySelectorAll(".current-year").forEach((element) => {
