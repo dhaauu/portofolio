@@ -320,7 +320,7 @@ section {
   position: relative;
   justify-self: end;
   width: min(100%, 430px);
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 5 / 7;
   overflow: hidden;
   border-radius: var(--radius-md);
   background: linear-gradient(150deg, #edf6fb 0 54%, #d4e7f2 54% 100%);
