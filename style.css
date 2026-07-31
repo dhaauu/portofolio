@@ -1075,6 +1075,55 @@ section {
   color: var(--color-primary);
 }
 
+.project-transition-label-clone,
+.project-transition-description-clone {
+  position: fixed;
+  z-index: 1003;
+  margin: 0;
+  pointer-events: none;
+  transform-origin: left top;
+}
+
+.project-transition-label-clone {
+  overflow: visible;
+  white-space: nowrap;
+  transition:
+    left 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    top 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    width 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    font-size 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    line-height 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    letter-spacing 700ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.project-transition-label-clone.is-zooming {
+  top: var(--project-label-target-top) !important;
+  left: var(--project-label-target-left) !important;
+  width: var(--project-label-target-width) !important;
+  font-size: var(--project-label-target-size) !important;
+  line-height: var(--project-label-target-line) !important;
+  letter-spacing: var(--project-label-target-spacing) !important;
+}
+
+.project-transition-description-clone {
+  transition:
+    left 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    top 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    width 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    color 700ms ease,
+    font-size 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    line-height 700ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.project-transition-description-clone.is-zooming {
+  top: var(--project-description-target-top) !important;
+  left: var(--project-description-target-left) !important;
+  width: var(--project-description-target-width) !important;
+  color: var(--project-description-target-color) !important;
+  font-size: var(--project-description-target-size) !important;
+  line-height: var(--project-description-target-line) !important;
+}
+
 .transitioning-to-projects::before {
   position: fixed;
   z-index: 1000;

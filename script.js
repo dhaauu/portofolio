@@ -8,6 +8,31 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 const projectTransitionLinks = [...document.querySelectorAll("[data-project-transition]")];
 let prefetchedProjectDocument = null;
 
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+function replaceTransitionLabel(element, nextText) {
+  const currentText = element.textContent.trim();
+  let eraseIndex = currentText.length;
+  let typeIndex = 0;
+
+  function typeNextCharacter() {
+    typeIndex += 1;
+    element.textContent = nextText.slice(0, typeIndex);
+    if (typeIndex < nextText.length) window.setTimeout(typeNextCharacter, 16);
+  }
+
+  function erasePreviousCharacter() {
+    eraseIndex -= 1;
+    element.textContent = currentText.slice(0, Math.max(eraseIndex, 0));
+    if (eraseIndex > 0) window.setTimeout(erasePreviousCharacter, 18);
+    else window.setTimeout(typeNextCharacter, 28);
+  }
+
+  erasePreviousCharacter();
+}
+
 if (projectTransitionLinks.length) {
   fetch("projects.html", { credentials: "same-origin" })
     .then((response) => {
@@ -58,17 +83,28 @@ function showPrefetchedProjectPage(destination) {
   });
   document.querySelector(".nav-contact")?.setAttribute("href", "index.html#contact");
 
-  document.querySelectorAll(".project-transition-clone, .project-transition-title-clone").forEach((element) => {
-    element.remove();
-  });
-  document.body.classList.remove("transitioning-to-projects");
   document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
   document.querySelectorAll(".current-year").forEach((element) => {
     element.textContent = new Date().getFullYear();
   });
 
   history.pushState({ page: "projects" }, "", destination);
-  window.scrollTo(0, 0);
+  const root = document.documentElement;
+  const previousScrollBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.querySelectorAll(
+        ".project-transition-clone, .project-transition-title-clone, .project-transition-label-clone, .project-transition-description-clone"
+      ).forEach((element) => element.remove());
+      document.body.classList.remove("transitioning-to-projects");
+      root.style.scrollBehavior = previousScrollBehavior;
+    });
+  });
   return true;
 }
 
@@ -94,12 +130,23 @@ if (!reducedMotion) {
       const destination = link.href;
       const projectVisual = link.querySelector(".project-teaser-images");
       const projectTitle = document.querySelector("[data-project-title]");
+      const projectLabel = document.querySelector("[data-project-label]");
+      const projectDescription = document.querySelector("[data-project-description]");
       const visualRect = projectVisual?.getBoundingClientRect();
       const titleRect = projectTitle?.getBoundingClientRect();
+      const labelRect = projectLabel?.getBoundingClientRect();
+      const descriptionRect = projectDescription?.getBoundingClientRect();
       const visualClone = projectVisual?.cloneNode(true);
       const titleClone = projectTitle?.cloneNode(true);
+      const labelClone = projectLabel?.cloneNode(true);
+      const descriptionClone = projectDescription?.cloneNode(true);
 
-      if (visualClone && visualRect && titleClone && titleRect && projectTitle) {
+      if (
+        visualClone && visualRect &&
+        titleClone && titleRect && projectTitle &&
+        labelClone && labelRect && projectLabel &&
+        descriptionClone && descriptionRect && projectDescription
+      ) {
         const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 76;
         const measurement = document.createElement("div");
         measurement.className = "projects-hero container";
@@ -107,9 +154,9 @@ if (!reducedMotion) {
         measurement.style.pointerEvents = "none";
         measurement.innerHTML = `
           <div class="projects-hero-copy">
-            <p class="eyebrow">Portfolio / Selected Works</p>
+            <p class="eyebrow" data-measured-project-label>Portfolio / Selected Works</p>
             <h1 data-measured-project-title>Proyek<br><span>saya.</span></h1>
-            <p>Kumpulan karya desain grafis yang saya buat sebagai ruang untuk mengeksplorasi tipografi, komposisi, warna, dan pengolahan foto.</p>
+            <p data-measured-project-description>Kumpulan karya desain grafis yang saya buat sebagai ruang untuk mengeksplorasi tipografi, komposisi, warna, dan pengolahan foto.</p>
             <a class="scroll-cue" href="#highlight">Lihat karya <span>&darr;</span></a>
           </div>
           <div class="projects-hero-collage"></div>
@@ -119,9 +166,17 @@ if (!reducedMotion) {
         const measurementRect = measurement.getBoundingClientRect();
         const measuredVisualRect = measurement.lastElementChild?.getBoundingClientRect();
         const measuredTitle = measurement.querySelector("[data-measured-project-title]");
+        const measuredLabel = measurement.querySelector("[data-measured-project-label]");
+        const measuredDescription = measurement.querySelector("[data-measured-project-description]");
         const measuredTitleRect = measuredTitle?.getBoundingClientRect();
+        const measuredLabelRect = measuredLabel?.getBoundingClientRect();
+        const measuredDescriptionRect = measuredDescription?.getBoundingClientRect();
         const targetTitleStyle = measuredTitle ? getComputedStyle(measuredTitle) : null;
+        const targetLabelStyle = measuredLabel ? getComputedStyle(measuredLabel) : null;
+        const targetDescriptionStyle = measuredDescription ? getComputedStyle(measuredDescription) : null;
         const sourceTitleStyle = getComputedStyle(projectTitle);
+        const sourceLabelStyle = getComputedStyle(projectLabel);
+        const sourceDescriptionStyle = getComputedStyle(projectDescription);
 
         const targetVisualTop = measuredVisualRect
           ? headerHeight + measuredVisualRect.top - measurementRect.top
@@ -129,6 +184,12 @@ if (!reducedMotion) {
         const targetTitleTop = measuredTitleRect
           ? headerHeight + measuredTitleRect.top - measurementRect.top
           : headerHeight + 120;
+        const targetLabelTop = measuredLabelRect
+          ? headerHeight + measuredLabelRect.top - measurementRect.top
+          : headerHeight + 80;
+        const targetDescriptionTop = measuredDescriptionRect
+          ? headerHeight + measuredDescriptionRect.top - measurementRect.top
+          : headerHeight + 400;
 
         visualClone.classList.add("project-transition-clone");
         visualClone.style.left = `${visualRect.left}px`;
@@ -170,16 +231,53 @@ if (!reducedMotion) {
         titleClone.style.setProperty("--project-title-target-line", targetTitleStyle?.lineHeight ?? sourceTitleStyle.lineHeight);
         titleClone.style.setProperty("--project-title-target-spacing", targetTitleStyle?.letterSpacing ?? sourceTitleStyle.letterSpacing);
         document.body.appendChild(titleClone);
+
+        labelClone.classList.add("project-transition-label-clone");
+        labelClone.setAttribute("aria-hidden", "true");
+        labelClone.style.left = `${labelRect.left}px`;
+        labelClone.style.top = `${labelRect.top}px`;
+        labelClone.style.width = `${labelRect.width}px`;
+        labelClone.style.fontSize = sourceLabelStyle.fontSize;
+        labelClone.style.lineHeight = sourceLabelStyle.lineHeight;
+        labelClone.style.letterSpacing = sourceLabelStyle.letterSpacing;
+        labelClone.style.setProperty("--project-label-target-left", `${measuredLabelRect?.left ?? labelRect.left}px`);
+        labelClone.style.setProperty("--project-label-target-top", `${targetLabelTop}px`);
+        labelClone.style.setProperty("--project-label-target-width", `${measuredLabelRect?.width ?? labelRect.width}px`);
+        labelClone.style.setProperty("--project-label-target-size", targetLabelStyle?.fontSize ?? sourceLabelStyle.fontSize);
+        labelClone.style.setProperty("--project-label-target-line", targetLabelStyle?.lineHeight ?? sourceLabelStyle.lineHeight);
+        labelClone.style.setProperty("--project-label-target-spacing", targetLabelStyle?.letterSpacing ?? sourceLabelStyle.letterSpacing);
+        document.body.appendChild(labelClone);
+
+        descriptionClone.classList.add("project-transition-description-clone");
+        descriptionClone.setAttribute("aria-hidden", "true");
+        descriptionClone.style.left = `${descriptionRect.left}px`;
+        descriptionClone.style.top = `${descriptionRect.top}px`;
+        descriptionClone.style.width = `${descriptionRect.width}px`;
+        descriptionClone.style.fontSize = sourceDescriptionStyle.fontSize;
+        descriptionClone.style.lineHeight = sourceDescriptionStyle.lineHeight;
+        descriptionClone.style.color = sourceDescriptionStyle.color;
+        descriptionClone.style.setProperty("--project-description-target-left", `${measuredDescriptionRect?.left ?? descriptionRect.left}px`);
+        descriptionClone.style.setProperty("--project-description-target-top", `${targetDescriptionTop}px`);
+        descriptionClone.style.setProperty("--project-description-target-width", `${measuredDescriptionRect?.width ?? descriptionRect.width}px`);
+        descriptionClone.style.setProperty("--project-description-target-size", targetDescriptionStyle?.fontSize ?? sourceDescriptionStyle.fontSize);
+        descriptionClone.style.setProperty("--project-description-target-line", targetDescriptionStyle?.lineHeight ?? sourceDescriptionStyle.lineHeight);
+        descriptionClone.style.setProperty("--project-description-target-color", targetDescriptionStyle?.color ?? sourceDescriptionStyle.color);
+        document.body.appendChild(descriptionClone);
         measurement.remove();
 
         projectVisual.style.visibility = "hidden";
         projectTitle.style.visibility = "hidden";
+        projectLabel.style.visibility = "hidden";
+        projectDescription.style.visibility = "hidden";
         document.body.classList.add("transitioning-to-projects");
+        replaceTransitionLabel(labelClone, "Portfolio / Selected Works");
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             visualClone?.classList.add("is-zooming");
             titleClone?.classList.add("is-zooming");
+            labelClone?.classList.add("is-zooming");
+            descriptionClone?.classList.add("is-zooming");
           });
         });
 
