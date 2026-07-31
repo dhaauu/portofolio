@@ -36,12 +36,59 @@ if (!reducedMotion) {
       const visualClone = projectVisual?.cloneNode(true);
 
       if (visualClone && visualRect) {
+        const viewportWidth = document.documentElement.clientWidth;
+        const viewportHeight = document.documentElement.clientHeight;
+        const isDesktop = viewportWidth > 820;
+        const containerRect = link.closest(".container")?.getBoundingClientRect();
+        const containerWidth = containerRect?.width ?? Math.min(viewportWidth - 48, 1240);
+        const containerLeft = containerRect?.left ?? (viewportWidth - containerWidth) / 2;
+        const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 76;
+        const gridGap = Math.min(120, Math.max(50, viewportWidth * 0.08));
+        const availableGridWidth = containerWidth - gridGap;
+        let measuredTargetRect;
+
+        if (isDesktop) {
+          const measurement = document.createElement("div");
+          measurement.className = "projects-hero container";
+          measurement.style.visibility = "hidden";
+          measurement.style.pointerEvents = "none";
+          measurement.innerHTML = '<div class="projects-hero-copy"></div><div class="projects-hero-collage"></div>';
+          document.body.appendChild(measurement);
+          measuredTargetRect = measurement.lastElementChild?.getBoundingClientRect();
+          measurement.remove();
+        }
+
+        const targetWidth = isDesktop
+          ? measuredTargetRect?.width ?? availableGridWidth * 0.61
+          : viewportWidth;
+        const targetLeft = isDesktop
+          ? measuredTargetRect?.left ?? containerLeft + availableGridWidth * 0.39 + gridGap
+          : 0;
+        const targetTop = isDesktop ? headerHeight : 0;
+        const targetHeight = isDesktop
+          ? measuredTargetRect?.height ?? Math.max(600, viewportHeight - 76)
+          : viewportHeight;
+
         visualClone.classList.add("project-transition-clone");
         visualClone.style.left = `${visualRect.left}px`;
         visualClone.style.top = `${visualRect.top}px`;
         visualClone.style.width = `${visualRect.width}px`;
         visualClone.style.height = `${visualRect.height}px`;
+        visualClone.style.setProperty("--project-target-left", `${targetLeft}px`);
+        visualClone.style.setProperty("--project-target-top", `${targetTop}px`);
+        visualClone.style.setProperty("--project-target-width", `${targetWidth}px`);
+        visualClone.style.setProperty("--project-target-height", `${targetHeight}px`);
         document.body.appendChild(visualClone);
+
+        const cloneRect = visualClone.getBoundingClientRect();
+        [...visualClone.children].forEach((tile) => {
+          const tileRect = tile.getBoundingClientRect();
+          tile.style.left = `${tileRect.left - cloneRect.left}px`;
+          tile.style.top = `${tileRect.top - cloneRect.top}px`;
+          tile.style.width = `${tileRect.width}px`;
+          tile.style.height = `${tileRect.height}px`;
+          tile.style.position = "absolute";
+        });
       }
 
       sessionStorage.setItem("project-page-transition", "true");
@@ -57,7 +104,7 @@ if (!reducedMotion) {
 
       window.setTimeout(() => {
         window.location.href = destination;
-      }, 720);
+      }, 780);
     });
   });
 

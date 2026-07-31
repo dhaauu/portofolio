@@ -994,14 +994,56 @@ section {
     transform 700ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 
+.project-transition-clone > div {
+  transition:
+    left 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    top 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    width 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    height 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 700ms cubic-bezier(0.76, 0, 0.24, 1),
+    background 700ms ease;
+}
+
 .project-transition-clone.is-zooming {
+  top: var(--project-target-top) !important;
+  left: var(--project-target-left) !important;
+  width: var(--project-target-width) !important;
+  height: var(--project-target-height) !important;
+  padding: 0;
+  gap: 0;
+  border-radius: var(--radius-sm);
+  transform: none;
+}
+
+.project-transition-clone.is-zooming > div {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.project-transition-clone.is-zooming > div:first-child {
   top: 0 !important;
-  left: 45vw !important;
-  width: 55vw !important;
-  height: 100vh !important;
-  padding: clamp(30px, 4vw, 68px);
-  border-radius: 0;
-  transform: scale(1.035);
+  left: 0 !important;
+  width: calc(65% - 7.8px) !important;
+  height: 100% !important;
+  background: #eaf4fa;
+}
+
+.project-transition-clone.is-zooming > div:nth-child(n + 2) {
+  left: calc(65% + 4.2px) !important;
+  width: calc(35% - 4.2px) !important;
+  height: calc(33.3333% - 8px) !important;
+}
+
+.project-transition-clone.is-zooming > div:nth-child(2) {
+  top: 0 !important;
+}
+
+.project-transition-clone.is-zooming > div:nth-child(3) {
+  top: calc(33.3333% + 4px) !important;
+}
+
+.project-transition-clone.is-zooming > div:nth-child(4) {
+  top: calc(66.6667% + 8px) !important;
 }
 
 .page-transition-glass.is-rising {
@@ -1027,21 +1069,6 @@ section {
   transform: translateY(-8px) scale(1.025);
   transition-duration: 540ms;
   transition-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.arriving-at-projects .projects-hero-copy {
-  animation: project-copy-arrive 760ms 120ms both cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes project-copy-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .project-highlight {
@@ -2062,11 +2089,6 @@ footer {
     grid-template-rows: 1.35fr 0.65fr;
     height: 530px;
     min-height: 0;
-  }
-
-  .project-transition-clone.is-zooming {
-    left: 0 !important;
-    width: 100vw !important;
   }
 
   .projects-hero-collage .collage-main {
