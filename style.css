@@ -320,17 +320,18 @@ section {
   position: relative;
   justify-self: end;
   width: min(100%, 430px);
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: var(--radius-md);
-  background: #e8f1f7;
+  background: linear-gradient(150deg, #edf6fb 0 54%, #d4e7f2 54% 100%);
   box-shadow: var(--shadow-card);
 }
 
 .hero-photo img {
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: center 28%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .photo-status {
@@ -1521,9 +1522,8 @@ footer {
   }
 
   .hero-photo img {
-    aspect-ratio: 4 / 5;
+    height: 100%;
     object-fit: contain;
-    background: #e8f1f7;
   }
 
   .section-intro h2,
