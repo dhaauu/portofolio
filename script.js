@@ -18,20 +18,24 @@ function replaceTransitionText(element, nextText, { eraseDelay = 18, typeDelay =
   let eraseIndex = currentText.length;
   let typeIndex = 0;
 
-  function typeNextCharacter() {
-    typeIndex += 1;
-    element.textContent = nextText.slice(0, typeIndex);
-    if (typeIndex < nextText.length) window.setTimeout(typeNextCharacter, typeDelay);
-  }
+  return new Promise((resolve) => {
+    function typeNextCharacter() {
+      typeIndex += 1;
+      element.textContent = nextText.slice(0, typeIndex);
+      if (typeIndex < nextText.length) window.setTimeout(typeNextCharacter, typeDelay);
+      else resolve();
+    }
 
-  function erasePreviousCharacter() {
-    eraseIndex -= 1;
-    element.textContent = currentText.slice(0, Math.max(eraseIndex, 0));
-    if (eraseIndex > 0) window.setTimeout(erasePreviousCharacter, eraseDelay);
-    else window.setTimeout(typeNextCharacter, pauseDelay);
-  }
+    function erasePreviousCharacter() {
+      eraseIndex -= 1;
+      element.textContent = currentText.slice(0, Math.max(eraseIndex, 0));
+      if (eraseIndex > 0) window.setTimeout(erasePreviousCharacter, eraseDelay);
+      else window.setTimeout(typeNextCharacter, pauseDelay);
+    }
 
-  erasePreviousCharacter();
+    if (!currentText) typeNextCharacter();
+    else erasePreviousCharacter();
+  });
 }
 
 function playProjectMotion(
@@ -585,29 +589,6 @@ if (false && !reducedMotion) {
   });
 }
 
-function createProjectPageSnapshot() {
-  const currentMain = document.querySelector("main");
-  const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
-  if (!currentMain) return null;
-
-  const mainRect = currentMain.getBoundingClientRect();
-  const layer = document.createElement("div");
-  const snapshot = currentMain.cloneNode(true);
-  layer.className = "project-page-snapshot";
-  layer.style.top = `${headerBottom}px`;
-  layer.setAttribute("aria-hidden", "true");
-  snapshot.removeAttribute("id");
-  snapshot.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
-  snapshot.style.position = "absolute";
-  snapshot.style.top = `${mainRect.top - headerBottom}px`;
-  snapshot.style.left = `${mainRect.left}px`;
-  snapshot.style.width = `${mainRect.width}px`;
-  snapshot.style.margin = "0";
-  layer.appendChild(snapshot);
-  document.body.appendChild(layer);
-  return layer;
-}
-
 if (!reducedMotion) {
   projectTransitionLinks.forEach((link) => {
     link.addEventListener("click", async (event) => {
@@ -629,24 +610,318 @@ if (!reducedMotion) {
         return;
       }
 
-      const pageSnapshot = createProjectPageSnapshot();
-      revealBackBrand();
-      if (!showPrefetchedProjectPage(destination)) {
-        pageSnapshot?.remove();
+      const sourceVisual = link.querySelector(".project-teaser-images");
+      const sourceCopy = link.querySelector(".project-teaser-copy");
+      const sourceTitle = document.querySelector("[data-project-title]");
+      const sourceWord = sourceTitle?.querySelector("[data-project-title-word]");
+      const sourceAccent = sourceTitle?.querySelector("[data-project-title-accent]");
+      const sourceLabel = document.querySelector("[data-project-label]");
+      const sourceDescription = document.querySelector("[data-project-description]");
+      if (!sourceVisual || !sourceCopy || !sourceWord || !sourceAccent || !sourceLabel || !sourceDescription) {
         window.location.href = destination;
         return;
       }
-      const incomingMain = document.querySelector("main");
-      if (pageSnapshot?.animate && incomingMain) {
-        await pageSnapshot.animate(
-          [
-            { clipPath: "inset(0 0 0 0)" },
-            { clipPath: "inset(0 100% 0 0)" },
-          ],
-          { duration: 680, easing: "cubic-bezier(0.76, 0, 0.24, 1)", fill: "forwards" }
-        ).finished;
+
+      const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 76;
+      const sourceVisualRect = sourceVisual.getBoundingClientRect();
+      const sourceCopyRect = sourceCopy.getBoundingClientRect();
+      const sourceWordRect = sourceWord.getBoundingClientRect();
+      const sourceAccentRect = sourceAccent.getBoundingClientRect();
+      const sourceLabelRect = sourceLabel.getBoundingClientRect();
+      const sourceDescriptionRect = sourceDescription.getBoundingClientRect();
+
+      const measurement = document.createElement("section");
+      measurement.className = "projects-hero container project-morph-measurement";
+      measurement.setAttribute("aria-hidden", "true");
+      measurement.innerHTML = `
+        <div class="projects-hero-copy">
+          <p class="eyebrow" data-morph-target-label>Portfolio / Selected Works</p>
+          <h1 aria-label="Proyek saya.">
+            <span data-morph-target-word>Proyek</span><br>
+            <span data-project-title-accent data-morph-target-accent>saya.</span>
+          </h1>
+          <p data-morph-target-description>Kumpulan karya desain grafis yang saya buat sebagai ruang untuk mengeksplorasi tipografi, komposisi, warna, dan pengolahan foto.</p>
+          <a class="scroll-cue" data-morph-target-cue>Lihat karya <span aria-hidden="true">&darr;</span></a>
+        </div>
+        <div class="projects-hero-collage" data-morph-target-visual></div>
+      `;
+      document.body.appendChild(measurement);
+
+      const measurementRect = measurement.getBoundingClientRect();
+      const targetVisual = measurement.querySelector("[data-morph-target-visual]");
+      const targetWord = measurement.querySelector("[data-morph-target-word]");
+      const targetAccent = measurement.querySelector("[data-morph-target-accent]");
+      const targetLabel = measurement.querySelector("[data-morph-target-label]");
+      const targetDescription = measurement.querySelector("[data-morph-target-description]");
+      const targetCue = measurement.querySelector("[data-morph-target-cue]");
+      const targetVisualRect = targetVisual.getBoundingClientRect();
+      const targetWordRect = targetWord.getBoundingClientRect();
+      const targetAccentRect = targetAccent.getBoundingClientRect();
+      const targetLabelRect = targetLabel.getBoundingClientRect();
+      const targetDescriptionRect = targetDescription.getBoundingClientRect();
+      const targetCueRect = targetCue.getBoundingClientRect();
+      const readTextStyle = (element) => {
+        const style = getComputedStyle(element);
+        return {
+          fontFamily: style.fontFamily,
+          fontSize: style.fontSize,
+          fontWeight: style.fontWeight,
+          lineHeight: style.lineHeight,
+          letterSpacing: style.letterSpacing,
+          color: style.color,
+        };
+      };
+
+      const targetOffset = (rect) => ({
+        left: rect.left,
+        top: rect.top - measurementRect.top,
+        width: rect.width,
+        height: rect.height,
+      });
+      const targetVisualBox = targetOffset(targetVisualRect);
+      const targetWordBox = targetOffset(targetWordRect);
+      const targetAccentBox = targetOffset(targetAccentRect);
+      const targetLabelBox = targetOffset(targetLabelRect);
+      const targetDescriptionBox = targetOffset(targetDescriptionRect);
+      const targetCueBox = targetOffset(targetCueRect);
+      const targetWordStyle = readTextStyle(targetWord);
+      const targetAccentStyle = readTextStyle(targetAccent);
+      const targetLabelStyle = readTextStyle(targetLabel);
+      const targetDescriptionStyle = readTextStyle(targetDescription);
+      const targetCueStyle = readTextStyle(targetCue);
+      measurement.remove();
+
+      const stage = document.createElement("div");
+      stage.className = "project-morph-stage";
+      stage.style.top = `${headerBottom}px`;
+      stage.setAttribute("aria-hidden", "true");
+
+      const placeAtSource = (element, rect) => {
+        element.style.left = `${rect.left}px`;
+        element.style.top = `${rect.top - headerBottom}px`;
+        element.style.width = `${rect.width}px`;
+        element.style.height = `${rect.height}px`;
+      };
+      const applyTextStyle = (element, style) => {
+        element.style.fontFamily = style.fontFamily;
+        element.style.fontSize = style.fontSize;
+        element.style.fontWeight = style.fontWeight;
+        element.style.lineHeight = style.lineHeight;
+        element.style.letterSpacing = style.letterSpacing;
+        element.style.color = style.color;
+      };
+      const textFrame = (box, style, opacity = 1) => ({
+        left: `${box.left}px`,
+        top: `${box.top}px`,
+        width: `${box.width}px`,
+        fontSize: style.fontSize,
+        lineHeight: style.lineHeight,
+        letterSpacing: style.letterSpacing,
+        color: style.color,
+        opacity,
+      });
+
+      const visualClone = sourceVisual.cloneNode(true);
+      visualClone.classList.add("project-morph-visual");
+      placeAtSource(visualClone, sourceVisualRect);
+
+      const copyClone = sourceCopy.cloneNode(true);
+      copyClone.classList.add("project-morph-copy");
+      placeAtSource(copyClone, sourceCopyRect);
+
+      const wordClone = sourceWord.cloneNode(true);
+      const accentClone = sourceAccent.cloneNode(true);
+      const labelClone = sourceLabel.cloneNode(true);
+      [wordClone, accentClone].forEach((element) => element.classList.add("project-morph-title-part"));
+      accentClone.classList.add("is-accent");
+      labelClone.classList.add("project-morph-label");
+      placeAtSource(wordClone, sourceWordRect);
+      placeAtSource(accentClone, sourceAccentRect);
+      placeAtSource(labelClone, sourceLabelRect);
+      applyTextStyle(wordClone, getComputedStyle(sourceWord));
+      applyTextStyle(accentClone, getComputedStyle(sourceAccent));
+      applyTextStyle(labelClone, getComputedStyle(sourceLabel));
+
+      const sourceDescriptionClone = sourceDescription.cloneNode(true);
+      sourceDescriptionClone.classList.add("project-morph-source-description");
+      placeAtSource(sourceDescriptionClone, sourceDescriptionRect);
+      applyTextStyle(sourceDescriptionClone, getComputedStyle(sourceDescription));
+
+      const targetDescriptionClone = sourceDescription.cloneNode(true);
+      targetDescriptionClone.classList.add("project-morph-target-description");
+      targetDescriptionClone.style.left = `${targetDescriptionBox.left}px`;
+      targetDescriptionClone.style.top = `${targetDescriptionBox.top}px`;
+      targetDescriptionClone.style.width = `${targetDescriptionBox.width}px`;
+      applyTextStyle(targetDescriptionClone, targetDescriptionStyle);
+
+      const cueClone = targetCue.cloneNode(true);
+      cueClone.classList.add("project-morph-cue");
+      cueClone.removeAttribute("data-morph-target-cue");
+      cueClone.style.left = `${targetCueBox.left}px`;
+      cueClone.style.top = `${targetCueBox.top}px`;
+      cueClone.style.width = `${targetCueBox.width}px`;
+      applyTextStyle(cueClone, targetCueStyle);
+
+      stage.append(
+        visualClone,
+        copyClone,
+        wordClone,
+        accentClone,
+        labelClone,
+        sourceDescriptionClone,
+        targetDescriptionClone,
+        cueClone
+      );
+      document.body.appendChild(stage);
+
+      const visualCloneRect = visualClone.getBoundingClientRect();
+      const visualStyle = getComputedStyle(visualClone);
+      const tileClones = [...visualClone.children];
+      const tileRects = tileClones.map((tile) => tile.getBoundingClientRect());
+      tileClones.forEach((tile, index) => {
+        const tileRect = tileRects[index];
+        tile.style.position = "absolute";
+        tile.style.left = `${tileRect.left - visualCloneRect.left}px`;
+        tile.style.top = `${tileRect.top - visualCloneRect.top}px`;
+        tile.style.width = `${tileRect.width}px`;
+        tile.style.height = `${tileRect.height}px`;
+      });
+
+      const duration = 920;
+      const easing = "cubic-bezier(0.76, 0, 0.24, 1)";
+      const sourceWordStyle = readTextStyle(sourceWord);
+      const sourceAccentStyle = readTextStyle(sourceAccent);
+      const sourceLabelStyle = readTextStyle(sourceLabel);
+      const wordIsVisible = sourceWordRect.bottom > headerBottom && sourceWordRect.top < window.innerHeight;
+      const accentIsVisible = sourceAccentRect.bottom > headerBottom && sourceAccentRect.top < window.innerHeight;
+      const labelIsVisible = sourceLabelRect.bottom > headerBottom && sourceLabelRect.top < window.innerHeight;
+      const animations = [];
+
+      animations.push(playProjectMotion(visualClone, [
+        {
+          left: `${sourceVisualRect.left}px`,
+          top: `${sourceVisualRect.top - headerBottom}px`,
+          width: `${sourceVisualRect.width}px`,
+          height: `${sourceVisualRect.height}px`,
+          padding: visualStyle.padding,
+          gap: visualStyle.gap,
+          borderRadius: visualStyle.borderRadius,
+          boxShadow: visualStyle.boxShadow,
+        },
+        {
+          left: `${targetVisualBox.left}px`,
+          top: `${targetVisualBox.top}px`,
+          width: `${targetVisualBox.width}px`,
+          height: `${targetVisualBox.height}px`,
+          padding: "0px",
+          gap: "0px",
+          borderRadius: "8px",
+          boxShadow: "0 0 0 rgba(20, 31, 43, 0)",
+        },
+      ], { duration, easing }));
+
+      const targetTileWidth = Math.max((targetVisualBox.width - 12) / 2, 0);
+      const targetTileHeight = Math.max((targetVisualBox.height - 12) / 2, 0);
+      tileClones.forEach((tile, index) => {
+        const startRect = tileRects[index];
+        const column = index % 2;
+        const row = Math.floor(index / 2);
+        animations.push(playProjectMotion(tile, [
+          {
+            left: `${startRect.left - visualCloneRect.left}px`,
+            top: `${startRect.top - visualCloneRect.top}px`,
+            width: `${startRect.width}px`,
+            height: `${startRect.height}px`,
+            borderRadius: getComputedStyle(tile).borderRadius,
+            borderWidth: "0px",
+          },
+          {
+            left: `${column * (targetTileWidth + 12)}px`,
+            top: `${row * (targetTileHeight + 12)}px`,
+            width: `${targetTileWidth}px`,
+            height: `${targetTileHeight}px`,
+            borderRadius: "8px",
+            borderWidth: "1px",
+          },
+        ], { duration, easing }));
+      });
+
+      const animateTitlePart = (clone, sourceRect, sourceStyle, targetBox, targetStyle, visible, role) => {
+        const sourceBox = {
+          left: sourceRect.left,
+          top: sourceRect.top - headerBottom,
+          width: sourceRect.width,
+        };
+        const start = visible
+          ? textFrame(sourceBox, sourceStyle)
+          : { ...textFrame(targetBox, targetStyle, 0), transform: "translateY(18px)" };
+        const end = { ...textFrame(targetBox, targetStyle), transform: "translateY(0)" };
+        const frames = visible && role === "accent"
+          ? [
+              start,
+              {
+                ...textFrame(
+                  {
+                    left: sourceBox.left + 14,
+                    top: targetBox.top,
+                    width: targetBox.width,
+                  },
+                  sourceStyle
+                ),
+                color: targetStyle.color,
+                offset: 0.36,
+              },
+              end,
+            ]
+          : [start, end];
+        animations.push(playProjectMotion(clone, frames, { duration, easing }));
+      };
+      animateTitlePart(wordClone, sourceWordRect, sourceWordStyle, targetWordBox, targetWordStyle, wordIsVisible, "word");
+      animateTitlePart(accentClone, sourceAccentRect, sourceAccentStyle, targetAccentBox, targetAccentStyle, accentIsVisible, "accent");
+      animateTitlePart(labelClone, sourceLabelRect, sourceLabelStyle, targetLabelBox, targetLabelStyle, labelIsVisible, "label");
+
+      animations.push(playProjectMotion(copyClone, [
+        { clipPath: "inset(0 0 0 0)", transform: "translateX(0)" },
+        { clipPath: "inset(0 0 0 100%)", transform: "translateX(36px)" },
+      ], { duration: 600, easing, delay: 80 }));
+      animations.push(playProjectMotion(sourceDescriptionClone, [
+        { opacity: 1 },
+        { opacity: 1, offset: 0.28 },
+        { opacity: 0, offset: 0.58 },
+        { opacity: 0 },
+      ], { duration, easing: "ease" }));
+      animations.push(playProjectMotion(targetDescriptionClone, [
+        { opacity: 0 },
+        { opacity: 0, offset: 0.58 },
+        { opacity: 1 },
+      ], { duration, easing: "ease" }));
+      animations.push(playProjectMotion(cueClone, [
+        { opacity: 0, transform: "translateY(10px)" },
+        { opacity: 0, transform: "translateY(10px)", offset: 0.62 },
+        { opacity: 1, transform: "translateY(0)" },
+      ], { duration, easing }));
+
+      revealBackBrand();
+      const labelTextAnimation = replaceTransitionText(labelClone, "Portfolio / Selected Works", {
+        eraseDelay: 17,
+        typeDelay: 15,
+        pauseDelay: 22,
+      });
+
+      await Promise.allSettled([
+        ...animations.map((animation) => animation.finished),
+        labelTextAnimation,
+      ]);
+
+      if (!showPrefetchedProjectPage(destination)) {
+        stage.remove();
+        window.location.href = destination;
+        return;
       }
-      pageSnapshot?.remove();
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => stage.remove());
+      });
     });
   });
 }

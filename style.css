@@ -1017,7 +1017,17 @@ section {
   object-fit: contain;
 }
 
-.project-page-snapshot {
+.project-morph-measurement {
+  position: fixed;
+  z-index: -1;
+  top: 76px;
+  left: 50%;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.project-morph-stage {
   position: fixed;
   z-index: 50;
   right: 0;
@@ -1026,8 +1036,69 @@ section {
   overflow: hidden;
   background: var(--color-white);
   pointer-events: none;
-  transform-origin: center;
-  will-change: clip-path;
+  isolation: isolate;
+}
+
+.project-morph-stage > * {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+  transform-origin: left top;
+  will-change: left, top, width, height, transform, opacity;
+}
+
+.project-morph-visual,
+.project-morph-copy {
+  z-index: 1;
+  overflow: hidden;
+}
+
+.project-morph-visual {
+  transform-origin: left top;
+}
+
+.project-morph-visual > div {
+  margin: 0;
+  border-style: solid;
+  border-color: var(--color-border);
+  transform-origin: left top;
+  will-change: left, top, width, height, border-radius;
+}
+
+.project-morph-visual img {
+  transform: none !important;
+  transition: none !important;
+}
+
+.project-morph-copy {
+  color: var(--color-white);
+  background: var(--color-dark);
+  transform-origin: right center;
+  will-change: clip-path, transform;
+}
+
+.project-morph-title-part,
+.project-morph-label,
+.project-morph-source-description,
+.project-morph-target-description,
+.project-morph-cue {
+  z-index: 2;
+  display: block;
+  overflow: visible;
+}
+
+.project-morph-title-part,
+.project-morph-label {
+  white-space: nowrap;
+}
+
+.project-morph-target-description,
+.project-morph-cue {
+  opacity: 0;
+}
+
+.project-morph-title-part.is-accent {
+  color: var(--color-primary);
 }
 
 .project-transition-shell {
