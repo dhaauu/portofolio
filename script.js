@@ -6,6 +6,75 @@ const sectionLinks = [...document.querySelectorAll("[data-section]")];
 const sections = [...document.querySelectorAll("main section[id]")];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const projectTransitionLinks = [...document.querySelectorAll("[data-project-transition]")];
+let prefetchedProjectDocument = null;
+
+if (projectTransitionLinks.length) {
+  fetch("projects.html", { credentials: "same-origin" })
+    .then((response) => {
+      if (!response.ok) throw new Error("Halaman proyek tidak dapat dipersiapkan.");
+      return response.text();
+    })
+    .then((html) => {
+      prefetchedProjectDocument = new DOMParser().parseFromString(html, "text/html");
+    })
+    .catch(() => {
+      prefetchedProjectDocument = null;
+    });
+}
+
+function showPrefetchedProjectPage(destination) {
+  if (!prefetchedProjectDocument) return false;
+
+  const nextMain = prefetchedProjectDocument.querySelector("main");
+  const nextFooter = prefetchedProjectDocument.querySelector("footer");
+  if (!nextMain || !nextFooter) return false;
+
+  document.querySelector("main")?.replaceWith(document.importNode(nextMain, true));
+  document.querySelector("footer")?.replaceWith(document.importNode(nextFooter, true));
+  document.title = prefetchedProjectDocument.title;
+
+  const nextDescription = prefetchedProjectDocument.querySelector('meta[name="description"]')?.content;
+  if (nextDescription) {
+    document.querySelector('meta[name="description"]')?.setAttribute("content", nextDescription);
+  }
+
+  const pageLinks = {
+    home: "index.html#home",
+    about: "index.html#about",
+    skills: "index.html#skills",
+    projects: "projects.html",
+    experience: "index.html#experience",
+    contact: "index.html#contact",
+  };
+
+  document.querySelector(".brand")?.setAttribute("href", "index.html#home");
+  document.querySelectorAll(".nav-links [data-section]").forEach((navLink) => {
+    const section = navLink.dataset.section;
+    if (pageLinks[section]) navLink.setAttribute("href", pageLinks[section]);
+    const active = section === "projects";
+    navLink.classList.toggle("is-active", active);
+    if (active) navLink.setAttribute("aria-current", "page");
+    else navLink.removeAttribute("aria-current");
+  });
+  document.querySelector(".nav-contact")?.setAttribute("href", "index.html#contact");
+
+  document.querySelectorAll(".project-transition-clone, .project-transition-title-clone").forEach((element) => {
+    element.remove();
+  });
+  document.body.classList.remove("transitioning-to-projects");
+  document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+  document.querySelectorAll(".current-year").forEach((element) => {
+    element.textContent = new Date().getFullYear();
+  });
+
+  history.pushState({ page: "projects" }, "", destination);
+  window.scrollTo(0, 0);
+  return true;
+}
+
+window.addEventListener("popstate", () => {
+  window.location.reload();
+});
 
 if (!reducedMotion) {
   projectTransitionLinks.forEach((link) => {
@@ -115,8 +184,10 @@ if (!reducedMotion) {
         });
 
         window.setTimeout(() => {
-          window.location.href = destination;
-        }, 850);
+          if (!showPrefetchedProjectPage(destination)) {
+            window.location.href = destination;
+          }
+        }, 730);
       } else {
         window.location.href = destination;
       }
