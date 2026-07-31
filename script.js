@@ -81,8 +81,11 @@ if (!reducedMotion) {
         document.body.appendChild(visualClone);
 
         const cloneRect = visualClone.getBoundingClientRect();
-        [...visualClone.children].forEach((tile) => {
-          const tileRect = tile.getBoundingClientRect();
+        const cloneTiles = [...visualClone.children];
+        const initialTileRects = cloneTiles.map((tile) => tile.getBoundingClientRect());
+
+        cloneTiles.forEach((tile, index) => {
+          const tileRect = initialTileRects[index];
           tile.style.left = `${tileRect.left - cloneRect.left}px`;
           tile.style.top = `${tileRect.top - cloneRect.top}px`;
           tile.style.width = `${tileRect.width}px`;
@@ -98,13 +101,15 @@ if (!reducedMotion) {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           glass.classList.add("is-active");
-          visualClone?.classList.add("is-zooming");
+          window.setTimeout(() => {
+            visualClone?.classList.add("is-zooming");
+          }, 180);
         });
       });
 
       window.setTimeout(() => {
         window.location.href = destination;
-      }, 780);
+      }, 1000);
     });
   });
 
