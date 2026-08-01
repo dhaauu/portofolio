@@ -215,7 +215,7 @@ if (false && !reducedMotion) {
         measurement.style.pointerEvents = "none";
         measurement.innerHTML = `
           <div class="projects-hero-copy">
-            <p class="eyebrow" data-measured-project-label>Selected work</p>
+            <p class="eyebrow" data-measured-project-label>Graphic design</p>
             <h1 data-measured-project-title aria-label="My work.">
               <span data-measured-project-title-word>My</span><br>
               <span data-measured-project-title-accent>work.</span>
@@ -369,7 +369,7 @@ if (false && !reducedMotion) {
         document.body.style.setProperty("--transition-header-height", `${headerHeight}px`);
         document.body.classList.add("transitioning-to-projects");
         revealBackBrand();
-        replaceTransitionText(labelClone, "Selected work");
+        replaceTransitionText(labelClone, "Graphic design");
 
         const targetVisualLeft = measuredVisualRect?.left ?? visualRect.left;
         const targetVisualWidth = measuredVisualRect?.width ?? visualRect.width;
@@ -641,7 +641,7 @@ if (!reducedMotion) {
       measurement.setAttribute("aria-hidden", "true");
       measurement.innerHTML = `
         <div class="projects-hero-copy">
-          <p class="eyebrow" data-morph-target-label>Selected work</p>
+          <p class="eyebrow" data-morph-target-label>Graphic design</p>
           <h1 aria-label="My work.">
             <span data-morph-target-word>My</span><br>
             <span data-project-title-accent data-morph-target-accent>work.</span>
@@ -904,15 +904,9 @@ if (!reducedMotion) {
       ], { duration, easing }));
 
       revealBackBrand();
-      const labelTextAnimation = replaceTransitionText(labelClone, "Selected work", {
-        eraseDelay: 17,
-        typeDelay: 15,
-        pauseDelay: 22,
-      });
 
       await Promise.allSettled([
         ...animations.map((animation) => animation.finished),
-        labelTextAnimation,
       ]);
 
       if (!showPrefetchedProjectPage(destination)) {

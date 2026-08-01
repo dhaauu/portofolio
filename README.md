@@ -17,9 +17,11 @@ Buka `http://localhost:8000` di browser.
 
 - `index.html` - halaman utama
 - `projects.html` - galeri proyek desain grafis
+- `projects/fatah-ecommerce.html` - studi kasus UI FATAH E-commerce
+- `projects/pvp-duolingo.html` - studi kasus UI PVP on Duolingo
 - `style.css` - seluruh sistem visual dan responsive layout
 - `script.js` - menu mobile, penanda menu aktif, dan transisi halaman proyek
-- `assets/images/` - foto dan poster WebP yang telah dioptimalkan
+- `assets/images/` - foto, poster, dan screenshot proyek WebP yang telah dioptimalkan
 - `assets/CV-Hizkia-Daud.pdf` - CV yang dapat diunduh
 
 ## Sebelum dipublikasikan
