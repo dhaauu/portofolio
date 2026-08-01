@@ -1405,6 +1405,10 @@ section {
   margin-top: clamp(64px, 8vw, 110px);
 }
 
+.project-category:first-child {
+  margin-top: 0;
+}
+
 .project-category-heading {
   display: grid;
   grid-template-columns: 1fr minmax(280px, 0.55fr);
@@ -1418,14 +1422,6 @@ section {
 .project-category-heading > div {
   display: flex;
   align-items: baseline;
-  gap: 16px;
-}
-
-.project-category-heading span {
-  color: var(--color-primary);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
 }
 
 .project-category-heading h3 {
@@ -1450,12 +1446,11 @@ section {
 }
 
 .project-grid--graphic {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .project-grid--ui {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 1040px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .project-grid--development {
@@ -1466,8 +1461,6 @@ section {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border-top: 1px solid var(--color-border);
-  padding-top: 14px;
 }
 
 .project-card-image {
@@ -2201,7 +2194,8 @@ footer {
 }
 
 @media (max-width: 1180px) {
-  .project-grid--graphic {
+  .project-grid--graphic,
+  .project-grid--ui {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
