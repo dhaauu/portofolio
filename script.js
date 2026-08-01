@@ -215,12 +215,12 @@ if (false && !reducedMotion) {
         measurement.style.pointerEvents = "none";
         measurement.innerHTML = `
           <div class="projects-hero-copy">
-            <p class="eyebrow" data-measured-project-label>Graphic design</p>
+            <p class="eyebrow" data-measured-project-label>Selected work</p>
             <h1 data-measured-project-title aria-label="My work.">
               <span data-measured-project-title-word>My</span><br>
               <span data-measured-project-title-accent>work.</span>
             </h1>
-            <p data-measured-project-description>A few projects that show how I work with typography, composition, color, and photo editing.</p>
+            <p data-measured-project-description>A selection of interface projects, interactive prototypes, posters, and visual experiments shaped through layout, hierarchy, typography, color, and photo editing.</p>
             <a class="scroll-cue" href="#highlight"><span>View projects</span><img class="ui-icon" src="assets/icons/arrow-down-blue.png" alt="" width="16" height="16"></a>
           </div>
           <div class="projects-hero-collage"></div>
@@ -369,7 +369,7 @@ if (false && !reducedMotion) {
         document.body.style.setProperty("--transition-header-height", `${headerHeight}px`);
         document.body.classList.add("transitioning-to-projects");
         revealBackBrand();
-        replaceTransitionText(labelClone, "Graphic design");
+        replaceTransitionText(labelClone, "Selected work");
 
         const targetVisualLeft = measuredVisualRect?.left ?? visualRect.left;
         const targetVisualWidth = measuredVisualRect?.width ?? visualRect.width;
@@ -641,12 +641,12 @@ if (!reducedMotion) {
       measurement.setAttribute("aria-hidden", "true");
       measurement.innerHTML = `
         <div class="projects-hero-copy">
-          <p class="eyebrow" data-morph-target-label>Graphic design</p>
+          <p class="eyebrow" data-morph-target-label>Selected work</p>
           <h1 aria-label="My work.">
             <span data-morph-target-word>My</span><br>
             <span data-project-title-accent data-morph-target-accent>work.</span>
           </h1>
-          <p data-morph-target-description>A few projects that show how I work with typography, composition, color, and photo editing.</p>
+          <p data-morph-target-description>A selection of interface projects, interactive prototypes, posters, and visual experiments shaped through layout, hierarchy, typography, color, and photo editing.</p>
           <a class="scroll-cue" data-morph-target-cue><span>View projects</span><img class="ui-icon" src="assets/icons/arrow-down-blue.png" alt="" width="16" height="16" aria-hidden="true"></a>
         </div>
         <div class="projects-hero-collage" data-morph-target-visual></div>
