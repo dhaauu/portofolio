@@ -2875,6 +2875,7 @@ footer {
 
 .case-screen-gallery__visual {
   display: grid;
+  aspect-ratio: 13 / 23;
   min-height: 0;
   padding: 18px 12px;
   background: var(--color-surface);
@@ -2884,8 +2885,8 @@ footer {
 .case-screen-gallery img {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 540px;
+  height: 100%;
+  max-height: none;
   object-fit: contain;
 }
 
