@@ -59,7 +59,10 @@ function revealBackBrand() {
   brand.setAttribute("aria-label", "Back to Work section");
   brand.classList.add("has-back", "is-revealing-back");
   if (!brand.querySelector(".brand-back-icon")) {
-    brand.insertAdjacentHTML("afterbegin", '<span class="brand-back-icon" aria-hidden="true">&larr;</span>');
+    brand.insertAdjacentHTML(
+      "afterbegin",
+      '<span class="brand-back-icon" aria-hidden="true"><img src="assets/icons/arrow-left-blue.png" alt="" width="14" height="14"></span>'
+    );
   }
 
   requestAnimationFrame(() => {
@@ -113,7 +116,10 @@ function showPrefetchedProjectPage(destination) {
     brand.classList.add("has-back");
     brand.classList.remove("is-revealing-back");
     if (!brand.querySelector(".brand-back-icon")) {
-      brand.insertAdjacentHTML("afterbegin", '<span class="brand-back-icon" aria-hidden="true">&larr;</span>');
+      brand.insertAdjacentHTML(
+        "afterbegin",
+        '<span class="brand-back-icon" aria-hidden="true"><img src="assets/icons/arrow-left-blue.png" alt="" width="14" height="14"></span>'
+      );
     }
   }
   document.querySelectorAll(".nav-links [data-section]").forEach((navLink) => {
@@ -215,7 +221,7 @@ if (false && !reducedMotion) {
               <span data-measured-project-title-accent>work.</span>
             </h1>
             <p data-measured-project-description>A few projects that show how I work with typography, composition, color, and photo editing.</p>
-            <a class="scroll-cue" href="#highlight">View projects <span>&darr;</span></a>
+            <a class="scroll-cue" href="#highlight"><span>View projects</span><img class="ui-icon" src="assets/icons/arrow-down-blue.png" alt="" width="16" height="16"></a>
           </div>
           <div class="projects-hero-collage"></div>
         `;
@@ -641,7 +647,7 @@ if (!reducedMotion) {
             <span data-project-title-accent data-morph-target-accent>work.</span>
           </h1>
           <p data-morph-target-description>A few projects that show how I work with typography, composition, color, and photo editing.</p>
-          <a class="scroll-cue" data-morph-target-cue>View projects <span aria-hidden="true">&darr;</span></a>
+          <a class="scroll-cue" data-morph-target-cue><span>View projects</span><img class="ui-icon" src="assets/icons/arrow-down-blue.png" alt="" width="16" height="16" aria-hidden="true"></a>
         </div>
         <div class="projects-hero-collage" data-morph-target-visual></div>
       `;

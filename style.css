@@ -126,10 +126,18 @@ section {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
   justify-self: start;
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.brand-logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 
 .brand.has-back {
@@ -161,6 +169,14 @@ section {
     color 200ms ease;
 }
 
+.brand-back-icon img {
+  display: block;
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  transition: filter 200ms ease;
+}
+
 .brand.has-back.is-revealing-back {
   gap: 0;
 }
@@ -178,10 +194,21 @@ section {
   color: var(--color-white);
 }
 
-.brand span,
+.brand.has-back:hover .brand-back-icon img {
+  filter: brightness(0) invert(1);
+}
+
 .section-label,
 .eyebrow {
   color: var(--color-primary);
+}
+
+.ui-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
 }
 
 .nav-links {
@@ -340,6 +367,10 @@ section {
 
 .btn:hover {
   transform: translateY(-2px);
+}
+
+.btn-with-icon {
+  gap: 10px;
 }
 
 .btn-primary {
@@ -936,12 +967,13 @@ section {
   font-size: 0.82rem;
 }
 
-.project-teaser-copy strong b {
-  font-size: 1.3rem;
+.project-teaser-copy strong .ui-icon {
+  width: 18px;
+  height: 18px;
   transition: transform 200ms ease;
 }
 
-.project-teaser-card:hover .project-teaser-copy strong b {
+.project-teaser-card:hover .project-teaser-copy strong .ui-icon {
   transform: translate(3px, -3px);
 }
 
@@ -983,8 +1015,9 @@ section {
   font-weight: 700;
 }
 
-.scroll-cue span {
-  font-size: 1.1rem;
+.scroll-cue .ui-icon {
+  width: 16px;
+  height: 16px;
 }
 
 .projects-hero-collage {
@@ -1702,8 +1735,26 @@ footer {
   font-size: 0.75rem;
 }
 
+.footer-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-row .ui-icon {
+  width: 14px;
+  height: 14px;
+  opacity: 0.72;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
 .footer-row a:hover {
   color: var(--color-white);
+}
+
+.footer-row a:hover .ui-icon {
+  opacity: 1;
+  transform: translateY(-2px);
 }
 
 .reveal {
