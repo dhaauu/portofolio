@@ -416,10 +416,14 @@ section {
 
 .section-intro {
   display: grid;
-  grid-template-columns: 1fr minmax(300px, 0.7fr);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr);
   align-items: end;
   gap: var(--space-6);
   margin-bottom: var(--space-6);
+}
+
+.section-intro__title {
+  min-width: 0;
 }
 
 .section-intro h2,
@@ -1543,7 +1547,7 @@ section {
 .skills-heading,
 .experience-heading {
   display: grid;
-  grid-template-columns: 0.7fr 1.3fr;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr);
   align-items: end;
   gap: var(--space-6);
   margin-bottom: var(--space-6);
@@ -1630,6 +1634,12 @@ section {
   color: var(--color-muted);
   font-size: 0.82rem;
   line-height: 1.65;
+}
+
+.experience-group .experience-role {
+  margin-bottom: 6px;
+  color: var(--color-text);
+  font-weight: 700;
 }
 
 .contact {
@@ -2176,6 +2186,7 @@ footer {
   }
 
   .section-intro > p {
+    max-width: 620px;
     margin-left: 0;
   }
 

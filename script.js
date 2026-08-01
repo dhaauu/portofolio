@@ -56,7 +56,7 @@ function revealBackBrand() {
   if (!brand) return;
 
   brand.setAttribute("href", "index.html#home");
-  brand.setAttribute("aria-label", "Kembali ke halaman utama");
+  brand.setAttribute("aria-label", "Back to home");
   brand.classList.add("has-back", "is-revealing-back");
   if (!brand.querySelector(".brand-back-icon")) {
     brand.insertAdjacentHTML("afterbegin", '<span class="brand-back-icon" aria-hidden="true">&larr;</span>');
@@ -70,7 +70,7 @@ function revealBackBrand() {
 if (projectTransitionLinks.length) {
   fetch("projects.html", { credentials: "same-origin" })
     .then((response) => {
-      if (!response.ok) throw new Error("Halaman proyek tidak dapat dipersiapkan.");
+      if (!response.ok) throw new Error("The work page could not be prepared.");
       return response.text();
     })
     .then((html) => {
@@ -109,7 +109,7 @@ function showPrefetchedProjectPage(destination) {
   const brand = document.querySelector(".brand");
   if (brand) {
     brand.setAttribute("href", "index.html#home");
-    brand.setAttribute("aria-label", "Kembali ke halaman utama");
+    brand.setAttribute("aria-label", "Back to home");
     brand.classList.add("has-back");
     brand.classList.remove("is-revealing-back");
     if (!brand.querySelector(".brand-back-icon")) {
@@ -209,13 +209,13 @@ if (false && !reducedMotion) {
         measurement.style.pointerEvents = "none";
         measurement.innerHTML = `
           <div class="projects-hero-copy">
-            <p class="eyebrow" data-measured-project-label>Portfolio / Selected Works</p>
-            <h1 data-measured-project-title aria-label="Proyek saya.">
-              <span data-measured-project-title-word>Proyek</span><br>
-              <span data-measured-project-title-accent>saya.</span>
+            <p class="eyebrow" data-measured-project-label>Selected work</p>
+            <h1 data-measured-project-title aria-label="My work.">
+              <span data-measured-project-title-word>My</span><br>
+              <span data-measured-project-title-accent>work.</span>
             </h1>
-            <p data-measured-project-description>Kumpulan karya desain grafis yang saya buat sebagai ruang untuk mengeksplorasi tipografi, komposisi, warna, dan pengolahan foto.</p>
-            <a class="scroll-cue" href="#highlight">Lihat karya <span>&darr;</span></a>
+            <p data-measured-project-description>A collection of posters and visual experiments focused on layout, typography, color, and photo editing.</p>
+            <a class="scroll-cue" href="#highlight">View projects <span>&darr;</span></a>
           </div>
           <div class="projects-hero-collage"></div>
         `;
@@ -363,7 +363,7 @@ if (false && !reducedMotion) {
         document.body.style.setProperty("--transition-header-height", `${headerHeight}px`);
         document.body.classList.add("transitioning-to-projects");
         revealBackBrand();
-        replaceTransitionText(labelClone, "Portfolio / Selected Works");
+        replaceTransitionText(labelClone, "Selected work");
 
         const targetVisualLeft = measuredVisualRect?.left ?? visualRect.left;
         const targetVisualWidth = measuredVisualRect?.width ?? visualRect.width;
@@ -635,13 +635,13 @@ if (!reducedMotion) {
       measurement.setAttribute("aria-hidden", "true");
       measurement.innerHTML = `
         <div class="projects-hero-copy">
-          <p class="eyebrow" data-morph-target-label>Portfolio / Selected Works</p>
-          <h1 aria-label="Proyek saya.">
-            <span data-morph-target-word>Proyek</span><br>
-            <span data-project-title-accent data-morph-target-accent>saya.</span>
+          <p class="eyebrow" data-morph-target-label>Selected work</p>
+          <h1 aria-label="My work.">
+            <span data-morph-target-word>My</span><br>
+            <span data-project-title-accent data-morph-target-accent>work.</span>
           </h1>
-          <p data-morph-target-description>Kumpulan karya desain grafis yang saya buat sebagai ruang untuk mengeksplorasi tipografi, komposisi, warna, dan pengolahan foto.</p>
-          <a class="scroll-cue" data-morph-target-cue>Lihat karya <span aria-hidden="true">&darr;</span></a>
+          <p data-morph-target-description>A collection of posters and visual experiments focused on layout, typography, color, and photo editing.</p>
+          <a class="scroll-cue" data-morph-target-cue>View projects <span aria-hidden="true">&darr;</span></a>
         </div>
         <div class="projects-hero-collage" data-morph-target-visual></div>
       `;
@@ -908,15 +908,29 @@ if (!reducedMotion) {
       ], { duration, easing }));
 
       revealBackBrand();
-      const labelTextAnimation = replaceTransitionText(labelClone, "Portfolio / Selected Works", {
+      const labelTextAnimation = replaceTransitionText(labelClone, "Selected work", {
         eraseDelay: 17,
         typeDelay: 15,
         pauseDelay: 22,
       });
+      const wordTextAnimation = wordIsVisible
+        ? new Promise((resolve) => {
+            window.setTimeout(() => {
+              replaceTransitionText(wordClone, "My", {
+                eraseDelay: 18,
+                typeDelay: 24,
+                pauseDelay: 20,
+              }).then(resolve);
+            }, 130);
+          })
+        : Promise.resolve().then(() => {
+            wordClone.textContent = "My";
+          });
 
       await Promise.allSettled([
         ...animations.map((animation) => animation.finished),
         labelTextAnimation,
+        wordTextAnimation,
       ]);
 
       if (!showPrefetchedProjectPage(destination)) {
@@ -939,7 +953,7 @@ document.querySelectorAll(".current-year").forEach((element) => {
 function closeMenu({ restoreFocus = false } = {}) {
   if (!menuButton || !navLinks) return;
   menuButton.setAttribute("aria-expanded", "false");
-  menuButton.setAttribute("aria-label", "Buka menu navigasi");
+  menuButton.setAttribute("aria-label", "Open navigation menu");
   navLinks.classList.remove("is-open");
   document.body.classList.remove("menu-open");
   if (restoreFocus) menuButton.focus();
@@ -949,7 +963,7 @@ if (menuButton && navLinks) {
   menuButton.addEventListener("click", () => {
     const opening = menuButton.getAttribute("aria-expanded") !== "true";
     menuButton.setAttribute("aria-expanded", String(opening));
-    menuButton.setAttribute("aria-label", opening ? "Tutup menu navigasi" : "Buka menu navigasi");
+    menuButton.setAttribute("aria-label", opening ? "Close navigation menu" : "Open navigation menu");
     navLinks.classList.toggle("is-open", opening);
     document.body.classList.toggle("menu-open", opening);
     if (opening) {
