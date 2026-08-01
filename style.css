@@ -1405,8 +1405,12 @@ section {
   margin-top: clamp(64px, 8vw, 110px);
 }
 
-.project-category:first-child {
+.project-category:first-of-type {
   margin-top: 0;
+}
+
+.project-archive-label {
+  margin: 0 0 clamp(34px, 5vw, 64px);
 }
 
 .project-category-heading {
