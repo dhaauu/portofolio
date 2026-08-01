@@ -876,6 +876,14 @@ section {
   background: var(--color-white);
 }
 
+.skills {
+  padding-bottom: clamp(52px, 5vw, 72px);
+}
+
+.project-teaser {
+  padding-top: clamp(52px, 5vw, 72px);
+}
+
 .project-teaser-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
@@ -1398,6 +1406,7 @@ section {
 }
 
 .project-archive {
+  padding-top: clamp(160px, 10vw, 190px);
   background: var(--color-white);
 }
 
