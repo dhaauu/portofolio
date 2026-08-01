@@ -1083,8 +1083,7 @@ section {
 
 .project-morph-title-part,
 .project-morph-label,
-.project-morph-source-description,
-.project-morph-target-description,
+.project-morph-description,
 .project-morph-cue {
   z-index: 2;
   display: block;
@@ -1096,7 +1095,6 @@ section {
   white-space: nowrap;
 }
 
-.project-morph-target-description,
 .project-morph-cue {
   opacity: 0;
 }

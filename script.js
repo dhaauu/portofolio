@@ -214,7 +214,7 @@ if (false && !reducedMotion) {
               <span data-measured-project-title-word>My</span><br>
               <span data-measured-project-title-accent>work.</span>
             </h1>
-            <p data-measured-project-description>A collection of posters and visual experiments focused on layout, typography, color, and photo editing.</p>
+            <p data-measured-project-description>A few projects that show how I work with typography, composition, color, and photo editing.</p>
             <a class="scroll-cue" href="#highlight">View projects <span>&darr;</span></a>
           </div>
           <div class="projects-hero-collage"></div>
@@ -640,7 +640,7 @@ if (!reducedMotion) {
             <span data-morph-target-word>My</span><br>
             <span data-project-title-accent data-morph-target-accent>work.</span>
           </h1>
-          <p data-morph-target-description>A collection of posters and visual experiments focused on layout, typography, color, and photo editing.</p>
+          <p data-morph-target-description>A few projects that show how I work with typography, composition, color, and photo editing.</p>
           <a class="scroll-cue" data-morph-target-cue>View projects <span aria-hidden="true">&darr;</span></a>
         </div>
         <div class="projects-hero-collage" data-morph-target-visual></div>
@@ -744,17 +744,10 @@ if (!reducedMotion) {
       applyTextStyle(accentClone, getComputedStyle(sourceAccent));
       applyTextStyle(labelClone, getComputedStyle(sourceLabel));
 
-      const sourceDescriptionClone = sourceDescription.cloneNode(true);
-      sourceDescriptionClone.classList.add("project-morph-source-description");
-      placeAtSource(sourceDescriptionClone, sourceDescriptionRect);
-      applyTextStyle(sourceDescriptionClone, getComputedStyle(sourceDescription));
-
-      const targetDescriptionClone = sourceDescription.cloneNode(true);
-      targetDescriptionClone.classList.add("project-morph-target-description");
-      targetDescriptionClone.style.left = `${targetDescriptionBox.left}px`;
-      targetDescriptionClone.style.top = `${targetDescriptionBox.top}px`;
-      targetDescriptionClone.style.width = `${targetDescriptionBox.width}px`;
-      applyTextStyle(targetDescriptionClone, targetDescriptionStyle);
+      const descriptionClone = sourceDescription.cloneNode(true);
+      descriptionClone.classList.add("project-morph-description");
+      placeAtSource(descriptionClone, sourceDescriptionRect);
+      applyTextStyle(descriptionClone, getComputedStyle(sourceDescription));
 
       const cueClone = targetCue.cloneNode(true);
       cueClone.classList.add("project-morph-cue");
@@ -770,8 +763,7 @@ if (!reducedMotion) {
         wordClone,
         accentClone,
         labelClone,
-        sourceDescriptionClone,
-        targetDescriptionClone,
+        descriptionClone,
         cueClone
       );
       document.body.appendChild(stage);
@@ -794,6 +786,7 @@ if (!reducedMotion) {
       const sourceWordStyle = readTextStyle(sourceWord);
       const sourceAccentStyle = readTextStyle(sourceAccent);
       const sourceLabelStyle = readTextStyle(sourceLabel);
+      const sourceDescriptionStyle = readTextStyle(sourceDescription);
       const sourceWordMotionStyle = { ...sourceWordStyle, lineHeight: `${sourceWordRect.height}px` };
       const sourceAccentMotionStyle = { ...sourceAccentStyle, lineHeight: `${sourceAccentRect.height}px` };
       const targetWordMotionStyle = { ...targetWordStyle, lineHeight: `${targetWordRect.height}px` };
@@ -890,17 +883,14 @@ if (!reducedMotion) {
         { clipPath: "inset(0 0 0 0)", transform: "translateX(0)" },
         { clipPath: "inset(0 0 0 100%)", transform: "translateX(36px)" },
       ], { duration: 600, easing, delay: 80 }));
-      animations.push(playProjectMotion(sourceDescriptionClone, [
-        { opacity: 1 },
-        { opacity: 1, offset: 0.28 },
-        { opacity: 0, offset: 0.58 },
-        { opacity: 0 },
-      ], { duration, easing: "ease" }));
-      animations.push(playProjectMotion(targetDescriptionClone, [
-        { opacity: 0 },
-        { opacity: 0, offset: 0.58 },
-        { opacity: 1 },
-      ], { duration, easing: "ease" }));
+      animations.push(playProjectMotion(descriptionClone, [
+        textFrame({
+          left: sourceDescriptionRect.left,
+          top: sourceDescriptionRect.top - headerBottom,
+          width: sourceDescriptionRect.width,
+        }, sourceDescriptionStyle),
+        textFrame(targetDescriptionBox, targetDescriptionStyle),
+      ], { duration, easing }));
       animations.push(playProjectMotion(cueClone, [
         { opacity: 0, transform: "translateY(10px)" },
         { opacity: 0, transform: "translateY(10px)", offset: 0.62 },
