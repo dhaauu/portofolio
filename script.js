@@ -55,8 +55,8 @@ function revealBackBrand() {
   const brand = document.querySelector(".brand");
   if (!brand) return;
 
-  brand.setAttribute("href", "index.html#home");
-  brand.setAttribute("aria-label", "Back to home");
+  brand.setAttribute("href", "index.html#projects");
+  brand.setAttribute("aria-label", "Back to Work section");
   brand.classList.add("has-back", "is-revealing-back");
   if (!brand.querySelector(".brand-back-icon")) {
     brand.insertAdjacentHTML("afterbegin", '<span class="brand-back-icon" aria-hidden="true">&larr;</span>');
@@ -108,8 +108,8 @@ function showPrefetchedProjectPage(destination) {
 
   const brand = document.querySelector(".brand");
   if (brand) {
-    brand.setAttribute("href", "index.html#home");
-    brand.setAttribute("aria-label", "Back to home");
+    brand.setAttribute("href", "index.html#projects");
+    brand.setAttribute("aria-label", "Back to Work section");
     brand.classList.add("has-back");
     brand.classList.remove("is-revealing-back");
     if (!brand.querySelector(".brand-back-icon")) {
@@ -913,24 +913,10 @@ if (!reducedMotion) {
         typeDelay: 15,
         pauseDelay: 22,
       });
-      const wordTextAnimation = wordIsVisible
-        ? new Promise((resolve) => {
-            window.setTimeout(() => {
-              replaceTransitionText(wordClone, "My", {
-                eraseDelay: 18,
-                typeDelay: 24,
-                pauseDelay: 20,
-              }).then(resolve);
-            }, 130);
-          })
-        : Promise.resolve().then(() => {
-            wordClone.textContent = "My";
-          });
 
       await Promise.allSettled([
         ...animations.map((animation) => animation.finished),
         labelTextAnimation,
-        wordTextAnimation,
       ]);
 
       if (!showPrefetchedProjectPage(destination)) {
