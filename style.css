@@ -1406,7 +1406,6 @@ section {
 }
 
 .project-archive {
-  padding-top: clamp(160px, 10vw, 190px);
   background: var(--color-white);
 }
 
@@ -1419,7 +1418,7 @@ section {
 }
 
 .project-archive-label {
-  margin: 0 0 clamp(34px, 5vw, 64px);
+  margin: 0 0 14px;
 }
 
 .project-category-heading {
