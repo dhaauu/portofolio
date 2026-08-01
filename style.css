@@ -1432,6 +1432,8 @@ section {
 }
 
 .project-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   border-top: 1px solid var(--color-border);
   padding-top: 14px;
@@ -1458,6 +1460,9 @@ section {
 }
 
 .project-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding-top: var(--space-3);
 }
 
@@ -1474,6 +1479,7 @@ section {
 }
 
 .project-card-copy p {
+  flex: 1;
   min-height: 76px;
   margin: 0 0 var(--space-3);
   color: var(--color-muted);
