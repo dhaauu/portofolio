@@ -1355,6 +1355,20 @@ section {
   filter: drop-shadow(0 20px 26px rgba(20, 31, 43, 0.14));
 }
 
+.highlight-image--svm {
+  align-content: center;
+  gap: 16px;
+  background: #f4f7fb;
+}
+
+.highlight-image--svm img {
+  height: auto;
+  max-height: 255px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+}
+
 .highlight-copy {
   display: flex;
   flex-direction: column;
@@ -1377,6 +1391,15 @@ section {
   margin: 0;
   color: var(--color-muted);
   font-size: 0.95rem;
+}
+
+.highlight-actions {
+  margin-top: var(--space-4);
+}
+
+.highlight-actions .ui-icon {
+  width: 15px;
+  height: 15px;
 }
 
 .project-tags {
@@ -2252,6 +2275,10 @@ footer {
 
   .highlight-image {
     min-height: 620px;
+  }
+
+  .highlight-image--svm {
+    min-height: 0;
   }
 
   .project-grid {

@@ -220,7 +220,7 @@ if (false && !reducedMotion) {
               <span data-measured-project-title-word>My</span><br>
               <span data-measured-project-title-accent>work.</span>
             </h1>
-            <p data-measured-project-description>A selection of interface projects, interactive prototypes, posters, and visual experiments shaped through layout, hierarchy, typography, color, and photo editing.</p>
+            <p data-measured-project-description>A selection of data-driven web applications, interface projects, interactive prototypes, posters, and visual experiments shaped through clear structure, hierarchy, typography, color, and visual communication.</p>
             <a class="scroll-cue" href="#highlight"><span>View projects</span><img class="ui-icon" src="assets/icons/arrow-down-blue.png" alt="" width="16" height="16"></a>
           </div>
           <div class="projects-hero-collage"></div>
@@ -646,7 +646,7 @@ if (!reducedMotion) {
             <span data-morph-target-word>My</span><br>
             <span data-project-title-accent data-morph-target-accent>work.</span>
           </h1>
-          <p data-morph-target-description>A selection of interface projects, interactive prototypes, posters, and visual experiments shaped through layout, hierarchy, typography, color, and photo editing.</p>
+          <p data-morph-target-description>A selection of data-driven web applications, interface projects, interactive prototypes, posters, and visual experiments shaped through clear structure, hierarchy, typography, color, and visual communication.</p>
           <a class="scroll-cue" data-morph-target-cue><span>View projects</span><img class="ui-icon" src="assets/icons/arrow-down-blue.png" alt="" width="16" height="16" aria-hidden="true"></a>
         </div>
         <div class="projects-hero-collage" data-morph-target-visual></div>
