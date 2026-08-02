@@ -413,6 +413,11 @@ section {
   color: var(--color-text);
 }
 
+.hero-actions .btn-secondary {
+  --button-hover-fill: var(--color-primary);
+  color: var(--color-primary);
+}
+
 .hero-actions .btn-primary:hover {
   border-color: var(--color-primary);
   background: var(--color-white);
