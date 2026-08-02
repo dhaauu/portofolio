@@ -413,6 +413,12 @@ section {
   color: var(--color-text);
 }
 
+.hero-actions .btn-primary:hover {
+  border-color: var(--color-primary);
+  background: var(--color-white);
+  color: var(--color-primary);
+}
+
 .hero-photo {
   position: relative;
   justify-self: end;
@@ -1846,6 +1852,10 @@ section {
   --button-hover-text: var(--color-white);
   background: var(--color-white);
   color: var(--color-text);
+}
+
+.contact-actions .btn-light:hover {
+  border-color: var(--color-white);
 }
 
 .btn-outline-light {
