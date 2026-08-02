@@ -214,17 +214,21 @@ section {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 10px;
 }
 
 .nav-links a {
   position: relative;
   display: grid;
   min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
   place-items: center;
   color: #4d5660;
   font-size: 0.8rem;
   font-weight: 600;
+  transition: border-color 220ms ease, background 220ms ease, color 220ms ease;
 }
 
 .nav-links a::after {
@@ -238,15 +242,24 @@ section {
   transition: right 220ms ease, left 220ms ease;
 }
 
-.nav-links a:hover,
 .nav-links a.is-active {
   color: var(--color-primary);
 }
 
-.nav-links a:hover::after,
 .nav-links a.is-active::after {
   right: 8px;
   left: 8px;
+}
+
+.nav-links a:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.nav-links a:hover::after {
+  right: 50%;
+  left: 50%;
 }
 
 .nav-contact {
@@ -358,7 +371,7 @@ section {
   min-height: 48px;
   padding: 12px 19px;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.2;
@@ -366,11 +379,22 @@ section {
 }
 
 .btn:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
   transform: translateY(-2px);
 }
 
 .btn-with-icon {
   gap: 10px;
+}
+
+.btn .ui-icon {
+  transition: filter 200ms ease, transform 200ms ease;
+}
+
+.btn:hover .ui-icon {
+  filter: brightness(0) invert(1);
 }
 
 .btn-primary {
@@ -379,6 +403,7 @@ section {
 }
 
 .btn-primary:hover {
+  border-color: var(--color-primary-dark);
   background: var(--color-primary-dark);
 }
 
@@ -390,7 +415,8 @@ section {
 
 .btn-secondary:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 
 .hero-photo {
@@ -1832,7 +1858,7 @@ section {
 }
 
 .btn-outline-light:hover {
-  border-color: var(--color-white);
+  border-color: var(--color-primary);
 }
 
 .contact-location {
@@ -2214,7 +2240,7 @@ footer {
 
 @media (max-width: 1050px) {
   .nav-links {
-    gap: 17px;
+    gap: 8px;
   }
 
   .project-teaser-images {
