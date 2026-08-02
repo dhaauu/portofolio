@@ -218,6 +218,7 @@ section {
 }
 
 .nav-links a {
+  --nav-hover-fill: #4d5660;
   position: relative;
   display: grid;
   min-height: 44px;
@@ -243,6 +244,7 @@ section {
 }
 
 .nav-links a.is-active {
+  --nav-hover-fill: var(--color-primary);
   color: var(--color-primary);
 }
 
@@ -252,8 +254,8 @@ section {
 }
 
 .nav-links a:hover {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
+  border-color: var(--nav-hover-fill);
+  background: var(--nav-hover-fill);
   color: var(--color-white);
 }
 
@@ -375,14 +377,13 @@ section {
   font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.2;
-  transition: transform 200ms ease, border-color 200ms ease, background 200ms ease, color 200ms ease;
+  transition: border-color 200ms ease, background 200ms ease, color 200ms ease;
 }
 
 .btn:hover {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-white);
-  transform: translateY(-2px);
+  border-color: var(--button-hover-fill, var(--color-text));
+  background: var(--button-hover-fill, var(--color-text));
+  color: var(--button-hover-text, var(--color-white));
 }
 
 .btn-with-icon {
@@ -398,25 +399,18 @@ section {
 }
 
 .btn-primary {
+  --button-hover-fill: var(--color-primary-dark);
+  --button-hover-text: var(--color-white);
   background: var(--color-primary);
   color: var(--color-white);
-}
-
-.btn-primary:hover {
-  border-color: var(--color-primary-dark);
-  background: var(--color-primary-dark);
 }
 
 .btn-secondary {
+  --button-hover-fill: var(--color-text);
+  --button-hover-text: var(--color-white);
   border-color: var(--color-border);
   background: var(--color-white);
   color: var(--color-text);
-}
-
-.btn-secondary:hover {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-white);
 }
 
 .hero-photo {
@@ -1848,17 +1842,21 @@ section {
 }
 
 .btn-light {
+  --button-hover-fill: var(--color-text);
+  --button-hover-text: var(--color-white);
   background: var(--color-white);
   color: var(--color-text);
 }
 
 .btn-outline-light {
+  --button-hover-fill: var(--color-white);
+  --button-hover-text: var(--color-text);
   border-color: #58616c;
   color: var(--color-white);
 }
 
-.btn-outline-light:hover {
-  border-color: var(--color-primary);
+.btn-outline-light:hover .ui-icon {
+  filter: none;
 }
 
 .contact-location {
