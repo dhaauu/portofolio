@@ -15,8 +15,8 @@
   --space-6: 64px;
   --space-7: 96px;
   --space-8: 120px;
-  --radius-sm: 6px;
-  --radius-md: 12px;
+  --radius-sm: 0;
+  --radius-md: 0;
   --shadow-card: 0 20px 60px rgba(20, 31, 43, 0.08);
 }
 
@@ -224,7 +224,7 @@ section {
   min-height: 44px;
   padding-inline: 14px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 0;
   place-items: center;
   color: #4d5660;
   font-size: 0.8rem;
@@ -269,7 +269,7 @@ section {
   min-width: 84px;
   padding: 9px 14px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: 0;
   color: var(--color-primary);
   font-size: 0.8rem;
   font-weight: 700;
@@ -373,7 +373,7 @@ section {
   min-height: 48px;
   padding: 12px 19px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.2;
@@ -536,7 +536,7 @@ section {
   right: 14px;
   bottom: 12px;
   padding: 5px 8px;
-  border-radius: 4px;
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.86);
   color: var(--color-muted);
   font-size: 0.58rem;
@@ -547,7 +547,7 @@ section {
   width: min(100%, 620px);
   overflow: hidden;
   border: 1px solid rgba(16, 39, 56, 0.13);
-  border-radius: 9px;
+  border-radius: 0;
   background: var(--color-white);
   box-shadow: 0 24px 55px rgba(22, 71, 103, 0.17);
   transform: rotate(-1.5deg);
@@ -579,7 +579,7 @@ section {
   width: 40%;
   height: 6px;
   margin-left: 10px;
-  border-radius: 99px;
+  border-radius: 0;
   background: #edf0f2;
 }
 
@@ -603,7 +603,7 @@ section {
 .shop-nav span {
   width: 12%;
   height: 4px;
-  border-radius: 9px;
+  border-radius: 0;
   background: #e1e5e8;
 }
 
@@ -620,7 +620,7 @@ section {
   min-height: 180px;
   margin-top: 12px;
   overflow: hidden;
-  border-radius: 5px;
+  border-radius: 0;
   background: #f0f3f5;
 }
 
@@ -649,7 +649,7 @@ section {
   width: 46px;
   height: 12px;
   margin-top: 14px;
-  border-radius: 3px;
+  border-radius: 0;
   background: var(--color-text);
 }
 
@@ -671,7 +671,7 @@ section {
 
 .product-row i {
   aspect-ratio: 1.5;
-  border-radius: 4px;
+  border-radius: 0;
   background: #edf0f2;
 }
 
@@ -699,7 +699,7 @@ section {
 .dashboard-window aside i {
   width: 70%;
   height: 5px;
-  border-radius: 99px;
+  border-radius: 0;
   background: #475461;
 }
 
@@ -714,7 +714,7 @@ section {
 .dashboard-title span {
   width: 34%;
   height: 9px;
-  border-radius: 99px;
+  border-radius: 0;
   background: #1f2c38;
 }
 
@@ -739,7 +739,7 @@ section {
   min-height: 70px;
   padding: 12px;
   border: 1px solid #e5e8eb;
-  border-radius: 5px;
+  border-radius: 0;
 }
 
 .metric-row small {
@@ -768,7 +768,7 @@ section {
   margin-top: 10px;
   padding: 18px;
   border: 1px solid #e5e8eb;
-  border-radius: 5px;
+  border-radius: 0;
 }
 
 .chart-bars {
@@ -781,7 +781,7 @@ section {
 
 .chart-bars i {
   width: 11%;
-  border-radius: 3px 3px 0 0;
+  border-radius: 0;
   background: var(--color-primary);
 }
 
@@ -802,7 +802,7 @@ section {
 .chart-copy span {
   width: 100%;
   height: 6px;
-  border-radius: 99px;
+  border-radius: 0;
   background: #e4e8eb;
 }
 
@@ -853,7 +853,7 @@ section {
 .case-tags span {
   padding: 7px 10px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: 0;
   color: #525b65;
   font-size: 0.75rem;
 }
@@ -1407,7 +1407,7 @@ section {
 .project-tags span {
   padding: 7px 10px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: 0;
   color: #525b65;
   font-size: 0.72rem;
 }
@@ -2011,7 +2011,7 @@ footer {
   width: min(100%, 920px);
   max-height: 760px;
   border: 1px solid rgba(16, 39, 56, 0.14);
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--color-white);
   object-fit: contain;
   box-shadow: 0 28px 70px rgba(24, 43, 57, 0.14);
@@ -2155,7 +2155,7 @@ footer {
   width: 75%;
   height: 80%;
   border: 1px solid #c8d3da;
-  border-radius: 5px;
+  border-radius: 0;
   background:
     linear-gradient(#cbd7de 0 0) 12px 12px / 52% 7px no-repeat,
     linear-gradient(#e5eaed 0 0) 12px 31px / calc(100% - 24px) 45% no-repeat,
@@ -2675,7 +2675,7 @@ footer {
   width: min(100%, 580px);
   max-height: 470px;
   border: 1px solid rgba(16, 39, 56, 0.14);
-  border-radius: 10px;
+  border-radius: 0;
   object-fit: contain;
   box-shadow: 0 24px 55px rgba(22, 71, 103, 0.16);
   transition: transform 260ms ease;
