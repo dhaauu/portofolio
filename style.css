@@ -448,36 +448,6 @@ section {
   object-position: center bottom;
 }
 
-.photo-status {
-  position: absolute;
-  right: 18px;
-  bottom: 20px;
-  left: 18px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 62px;
-  padding: 13px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.95);
-  color: #3f4852;
-  font-size: 0.78rem;
-  font-weight: 650;
-  line-height: 1.45;
-  box-shadow: 0 7px 24px rgba(34, 73, 98, 0.09);
-  backdrop-filter: blur(8px);
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #29a85c;
-  box-shadow: 0 0 0 4px #d9f4e3;
-}
-
 .selected-work {
   background: var(--color-surface);
 }
@@ -2808,15 +2778,6 @@ footer {
 }
 
 @media (max-width: 640px) {
-  .photo-status {
-    right: 12px;
-    bottom: 14px;
-    left: 12px;
-    min-height: 58px;
-    padding: 11px 13px;
-    font-size: 0.75rem;
-  }
-
   .preview-image img {
     max-height: 310px;
   }
