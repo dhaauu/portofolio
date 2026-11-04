@@ -382,6 +382,7 @@
         known: false,
       };
       this.elapsed = 0;
+      this.touchMQ = window.matchMedia("(hover: none), (pointer: coarse)");
       this.stage = null;
       this.framesLayer = null;
       this.agentsLayer = null;
@@ -484,7 +485,9 @@
 
         const dirX = tasks.length % 2 === 0 ? 1 : -1;
         const dirY = tasks.length % 3 === 0 ? -1 : 1;
-        const shiftX = hasTextShift ? dirX * (isHeading ? 28 : 20) : 0;
+        // Keep the slide small on narrow screens so shifted text never pokes past the screen edge
+        const shiftScale = window.innerWidth <= 640 ? 0.3 : 1;
+        const shiftX = hasTextShift ? dirX * (isHeading ? 28 : 20) * shiftScale : 0;
         const shiftY = hasTextShift ? dirY * (isHeading ? 16 : 12) : 0;
         const startScale = isHeading ? 0.84 : 1;
 
@@ -565,6 +568,7 @@
     }
 
     spawnAgents() {
+      const touchMode = this.touchMQ.matches;
       const startX = window.innerWidth * 0.5;
       const startY = window.innerHeight * 0.35;
 
@@ -574,7 +578,9 @@
         this.agentsLayer.appendChild(el);
 
         const angle = (i / AGENT_COUNT) * Math.PI * 2 + (i % 3) * 0.18;
-        const radius = 44 + ((i * 17) % 52);
+        const radius = touchMode
+          ? Math.max(window.innerWidth, window.innerHeight) * 0.7 + 60
+          : 44 + ((i * 17) % 52);
         const x = startX + Math.cos(angle) * radius;
         const y = startY + Math.sin(angle) * radius;
         const swirlSpeed = 215 + ((i * 29) % 125);
@@ -1021,6 +1027,57 @@
       this.setAgentTool(agent, "arrow");
     }
 
+    // Touch devices (phones/tablets): idle cursors fan out in different directions and
+    // leave through the screen edge. They wait off-screen until new work scrolls into view.
+    scatterAway(agent, dt) {
+      this.setAgentTool(agent, "arrow");
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const margin = 80;
+      const offscreen =
+        agent.x < -margin || agent.x > vw + margin || agent.y < -margin || agent.y > vh + margin;
+      if (offscreen) {
+        agent.vx = 0;
+        agent.vy = 0;
+        return;
+      }
+
+      if (!agent.exit) {
+        const dx = agent.x - vw * 0.5;
+        const dy = agent.y - vh * 0.5;
+        const base = Math.hypot(dx, dy) < 28 ? (agent.id / AGENT_COUNT) * Math.PI * 2 : Math.atan2(dy, dx);
+        agent.exit = {
+          angle: base + Math.sin(agent.id * 12.9898) * 0.55,
+          curl: (agent.id % 2 === 0 ? 1 : -1) * (0.7 + (agent.id % 3) * 0.25),
+          turned: 0,
+          speed: 560 + ((agent.id * 53) % 280),
+          age: 0,
+        };
+      }
+
+      const e = agent.exit;
+      e.age += dt;
+      // Curve the flight path a little (max ~0.9 rad) so cursors swoop out instead of flying in straight lines
+      if (Math.abs(e.turned) < 0.9) {
+        const dTurn = e.curl * dt;
+        e.angle += dTurn;
+        e.turned += dTurn;
+      }
+      const speed = e.speed * Math.min(1, 0.3 + e.age * 1.1);
+      const desVx = Math.cos(e.angle) * speed;
+      const desVy = Math.sin(e.angle) * speed;
+      const steer = Math.min(1, dt * 3.4);
+      agent.vx = lerp(agent.vx, desVx, steer);
+      agent.vy = lerp(agent.vy, desVy, steer);
+      agent.x += agent.vx * dt;
+      agent.y += agent.vy * dt;
+
+      if (Math.hypot(agent.vx, agent.vy) > 6) {
+        const targetDeg = (Math.atan2(agent.vy, agent.vx) * 180) / Math.PI + 131;
+        agent.angle = lerpAngle(agent.angle, targetDeg, Math.min(1, dt * 12));
+      }
+    }
+
     step(dt) {
       this.updateViewportNeeds();
       const available = this.getAvailableTasks();
@@ -1034,6 +1091,7 @@
         chosen.state = "active";
         agent.task = chosen;
         agent.phase = "travel";
+        agent.exit = null;
         this.setAgentTool(agent, "arrow");
       }
 
@@ -1071,6 +1129,9 @@
           } else if (agent.phase === "build") {
             this.updateTaskBuild(agent, task, dt);
           }
+        } else if (this.touchMQ.matches) {
+          // Phones/tablets have no hovering pointer to circle around: scatter out of the screen instead
+          this.scatterAway(agent, dt);
         } else {
           // Idle: organic, physics-driven clockwise swirl around the user's cursor
           this.setAgentTool(agent, "arrow");
