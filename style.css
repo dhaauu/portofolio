@@ -264,8 +264,58 @@ section {
   left: 50%;
 }
 
-.nav-contact {
+.nav-actions {
   justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swarm-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 220ms ease, background 220ms ease, color 220ms ease;
+}
+
+.swarm-toggle svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.swarm-toggle__slash {
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.swarm-toggle.is-active {
+  border-color: rgba(22, 119, 184, 0.36);
+  background: rgba(22, 119, 184, 0.06);
+  color: var(--color-primary);
+}
+
+.swarm-toggle.is-active .swarm-toggle__slash {
+  opacity: 0;
+}
+
+.swarm-toggle:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.nav-contact {
   min-width: 84px;
   padding: 9px 14px;
   border: 1px solid var(--color-border);
@@ -1904,9 +1954,43 @@ footer {
   transition: opacity 360ms ease, transform 360ms ease;
 }
 
-.js.reveal-ready .reveal.is-visible {
-  opacity: 1;
-  transform: none;
+.js.reveal-ready .reveal.is-visible,
+.swarm-capturing .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+html[data-swarm-lock-all] body,
+html[data-swarm-lock-all] body *,
+[data-swarm-lock],
+[data-swarm-lock] *,
+[data-swarm-building],
+[data-swarm-building] * {
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+[data-swarm-building] {
+  transition: none !important;
+}
+
+html:not(.swarm-capturing) [data-swarm-lock],
+html:not(.swarm-capturing) [data-swarm-lock] * {
+  visibility: hidden !important;
+}
+
+html[data-swarm-lock-all] [data-swarm-toggle],
+html[data-swarm-lock-all] [data-swarm-toggle] *,
+html:not(.swarm-capturing) [data-swarm-lock] [data-swarm-toggle],
+html:not(.swarm-capturing) [data-swarm-lock] [data-swarm-toggle] *,
+[data-swarm-building] [data-swarm-toggle],
+[data-swarm-building] [data-swarm-toggle] *,
+[data-swarm-toggle],
+[data-swarm-toggle] * {
+  visibility: visible !important;
+  pointer-events: auto !important;
 }
 
 /* Case study pages */
@@ -2263,7 +2347,7 @@ footer {
     grid-column: 2;
   }
 
-  .nav-contact {
+  .nav-actions {
     grid-column: 3;
   }
 
@@ -2436,12 +2520,24 @@ footer {
     display: none;
   }
 
+  .swarm-toggle span {
+    display: none;
+  }
+
+  .swarm-toggle {
+    padding: 9px 10px;
+  }
+
   .nav-shell {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .nav-actions {
+    grid-column: 2;
   }
 
   .menu-button {
-    grid-column: 2;
+    grid-column: 3;
   }
 
   .hero {
