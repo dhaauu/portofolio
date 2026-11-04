@@ -1,6 +1,6 @@
 # Portofolio Hizkia Daud
 
-Website statis berbasis HTML, CSS, dan JavaScript tanpa library tambahan.
+Website statis berbasis HTML, CSS, dan JavaScript
 
 ## Struktur utama
 
